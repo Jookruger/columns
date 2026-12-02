@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reiniciar es volver a decidir — GH HCAI Lab</title>
+<meta name="fecha" content="2026-12-02">
+<meta name="etiqueta" content="Algoritmo · Democracia · Verdad">
+<meta name="description" content="Ensayo sobre Reinicia, la sedimentación narrativa en el corpus de la IA, la democracia hipotecada en América Latina y una propuesta: el algoritmo como polinomio en manos de quien mira.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #000000;
+  --ink-muted: #3f3a4d;
+  --ink-faint: #6b6478;
+  --paper: #DCDBC9;
+  --paper-warm: #C9D6D2;
+  --rule: #BFC9C6;
+  --accent: #563F67;
+  --signal: #1F6B6E;
+  --signal-glow: #7FD1C9;
+  --column-width: 680px;
+}
+html { background: var(--paper); }
+body { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); background: var(--paper); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+a:hover { border-color: var(--signal); color: var(--signal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.masthead { background: var(--accent); border-bottom: 4px double var(--signal-glow); padding: 2rem 3rem 1.5rem; text-align: center; }
+.masthead-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--signal-glow); margin-bottom: 0.5rem; }
+.masthead-pub { font-family: 'Playfair Display', serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper); }
+
+.article-wrapper { max-width: var(--column-width); margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back { display: inline-block; font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--ink-faint); padding-bottom: 2px; margin-bottom: 1.5rem; }
+.section-tag { font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--signal); border-bottom: 1px solid var(--signal); display: inline-block; padding-bottom: 2px; margin-bottom: 1.5rem; }
+h1.headline { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.1; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.02em; }
+h1.headline em { font-style: italic; color: var(--accent); }
+.deck { font-size: 1.05rem; font-weight: 300; line-height: 1.6; color: var(--ink-muted); border-left: 3px solid var(--signal); padding-left: 1rem; margin-bottom: 2rem; font-style: italic; }
+.byline { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.body-text { font-size: 1.05rem; line-height: 1.82; color: var(--ink); font-weight: 300; }
+.body-text p { margin-bottom: 1.4em; }
+.body-text em { color: var(--accent); }
+.body-text strong { font-weight: 600; color: var(--accent); }
+.body-text ul { margin: 0 0 1.6em 1.2rem; }
+.body-text li { margin-bottom: 0.9em; }
+.body-text.first > p:first-child::first-letter { font-family: 'Playfair Display', serif; font-size: 4.2em; font-weight: 900; float: left; line-height: 0.8; margin: 0.05em 0.08em 0 0; color: var(--accent); text-shadow: 3px 3px 0 var(--signal-glow); }
+h2.section-head { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+h2.section-head::before { content: '§ '; color: var(--signal); font-style: italic; }
+
+.pull-quote { margin: 2.5rem 0; padding: 1.5rem 2rem; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); text-align: center; background: var(--paper-warm); }
+.pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; font-style: italic; line-height: 1.4; color: var(--accent); margin: 0; }
+
+.formula { margin: 1.8rem 0 2rem; padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 4px solid var(--signal); overflow-x: auto; }
+.formula p { margin: 0; }
+.formula .f-main { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.7; }
+.formula var { font-style: italic; color: var(--accent); font-weight: 700; }
+.formula .f-cond { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.4rem; font-style: italic; }
+
+.footnotes { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; color: var(--ink-muted); font-weight: 300; }
+.footnotes h3 { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin: 1.4rem 0 0.6rem; }
+.footnotes ul { padding-left: 1.1rem; }
+.footnotes li { margin-bottom: 0.5em; }
+
+.colophon { max-width: var(--column-width); margin: 0 auto; padding: 2rem 2rem 3rem; }
+.colophon-rule { border: 0; border-top: 3px double var(--rule); margin-bottom: 1.5rem; }
+.colophon-brand { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+.colophon p { font-size: 0.85rem; line-height: 1.65; color: var(--ink-muted); font-weight: 300; }
+.colophon .mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+.meta-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.meta-dl .m-k { display: block; font-family: 'Playfair Display', serif; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.25rem; }
+.meta-dl .m-v { font-size: 0.85rem; color: var(--ink); }
+
+.more-columns { max-width: var(--column-width); margin: 3.5rem auto 0; padding: 2rem 2rem 0; border-top: 3px double var(--rule); }
+.mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.mc-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); }
+.mc-controls { display: flex; gap: 0.5rem; }
+.mc-btn { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1; width: 2.1rem; height: 2.1rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--accent); cursor: pointer; }
+.mc-btn:hover { background: var(--accent); color: var(--signal-glow); border-color: var(--accent); }
+.mc-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; }
+.mc-card { scroll-snap-align: start; flex: 0 0 240px; display: flex; flex-direction: column; padding: 1.15rem 1.25rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--ink); transition: transform .18s, border-color .18s; }
+.mc-card:hover { border-color: var(--signal); transform: translateY(-3px); color: var(--ink); }
+.mc-tag { font-family: 'Playfair Display', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+.mc-title { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+.mc-deck { font-size: 0.82rem; font-weight: 300; line-height: 1.45; color: var(--ink-muted); flex-grow: 1; }
+.mc-card.is-current { border-color: var(--signal-glow); background: var(--accent); cursor: default; }
+.mc-card.is-current:hover { transform: none; }
+.mc-card.is-current .mc-tag { color: var(--signal-glow); }
+.mc-card.is-current .mc-title, .mc-card.is-current .mc-deck { color: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) { .mc-track { scroll-behavior: auto; } .mc-card { transition: none; } }
+@media (max-width: 600px) {
+  .article-wrapper { padding: 2rem 1.25rem 4rem; }
+  .masthead { padding: 1.5rem 1.25rem 1.2rem; }
+  h1.headline { font-size: 1.85rem; }
+  .pull-quote p { font-size: 1.1rem; }
+  .more-columns { padding: 2rem 1.25rem 0; }
+  .colophon { padding: 2rem 1.25rem 3rem; }
+  .mc-card { flex-basis: 82%; }
+  .byline { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="masthead-label">Redes · Inteligencia artificial · Democracia · Verdad</p>
+  <p class="masthead-pub">GH HCAI Lab · Ensayo</p>
+</div>
+
+<div class="article-wrapper">
+
+  <a class="back" href="index.html">← Volver a Columnas</a>
+  <br>
+  <span class="section-tag">Ensayo · Algoritmo · Democracia</span>
+
+  <h1 class="headline">Reiniciar es volver a <em>decidir</em></h1>
+
+  <p class="deck">Del reinicio del internet a la democratización del algoritmo: un aporte a la conversación que abre Reinicia, desde el sesgo de sedimentación narrativa y una propuesta concreta, el algoritmo como polinomio en manos de quien mira.</p>
+
+  <div class="byline">
+    <span>Jorge Oyarce Kruger</span>
+    <span>Valdivia · 2 de diciembre de 2026</span>
+  </div>
+
+<h2 class="section-head">Apagar y volver a encender</h2>
+<div class="body-text first">
+<p>La idea me llegó casi como un meme. Apareció en las redes de Camila Vallejo, a propósito de Reinicia, el videopodcast donde propone conversar sobre el poder en el entorno digital, y lo primero que hice fue sonreír. Reiniciar el internet suena al consejo más viejo del soporte técnico, ese que la comedia británica The IT Crowd convirtió en chiste eterno: ¿probaste apagarlo y volverlo a encender?</p>
+<p>Después de la sonrisa vino la pregunta seria. El chiste funciona porque casi siempre resulta: uno reinicia el computador y el problema desaparece. Pero funciona por una razón precisa, y es que la memoria volátil se borra y el sistema parte limpio. La pregunta que quiero hacerme en este ensayo es qué pasa cuando lo que está dañado no vive en la memoria volátil, sino en el disco.</p>
+<p>No escribo para aportillar la consigna. Escribo para sumarme a ella y tomarla en serio, porque creo que el impulso es correcto y que merece una herramienta a su altura. Mi propuesta cabe en una frase: quizás reiniciar no sea volver a cero, sino volver a decidir.</p>
+<p>El primer episodio de Reinicia me convenció de que esa suma es posible. Recorre el origen de la red y rescata un dato que debería enorgullecernos: José Miguel Piquer cuenta que el dominio .cl se inscribió en dictadura, cuando internet era para un puñado de chilenos la ventana frente a una información controlada desde el centro. Y cierra con dos ideas que este ensayo toma como punto de partida. La primera es una pregunta: si nos quitaron internet o lo entregamos. La segunda es casi una propuesta: que deberíamos tener derecho a elegir cómo se ordena lo que consumimos. Ahí termina el episodio y ahí quiero empezar yo.</p>
+</div>
+
+<h2 class="section-head">Quién ordena lo que vemos</h2>
+<div class="body-text">
+<p>Reinicia parte de un diagnóstico que comparto entero: lo que vemos en pantalla no es el mundo, es una selección, y alguien la ordena. Conviene mirar qué dice la evidencia sobre ese orden, porque el debate público suele moverse entre el pánico y la negación.</p>
+<p>Lo primero es que el orden no es neutro, y vale la pena detenerse en el estudio que mejor lo muestra. En 2016, cuando Twitter introdujo su algoritmo, dejó al 1% de sus usuarios con el muro cronológico antiguo, como grupo de control. Cuatro años después, un equipo de la propia empresa usó ese grupo para <a href="https://arxiv.org/abs/2110.11010v1" target="_blank" rel="noopener">auditar el algoritmo</a> y publicó los resultados en PNAS en 2022. Midieron cuánto alcance adicional obtenían los mensajes de 3.634 parlamentarios de siete países entre abril y agosto de 2020: Estados Unidos, Japón, Reino Unido, Francia, España, Canadá y Alemania.</p>
+<p>En seis de los siete, el algoritmo amplificaba más a la derecha tradicional que a la izquierda tradicional. En Canadá los liberales ganaban un 43% de alcance y los conservadores un 167%. En el Reino Unido, los laboristas un 112% y los conservadores un 176%. Hay tres matices que importan. Todos los partidos salían amplificados, no solo la derecha. Los extremos, a izquierda y a derecha, se amplificaban menos que los partidos moderados, contra lo que se suele creer. Y los autores no pudieron establecer la causa: sugieren que los partidos usan la plataforma con estrategias distintas.</p>
+<p>Saco dos conclusiones. Un sistema que nadie programó para favorecer a un sector produce igual un efecto político medible, y ni sus dueños lo gobiernan. Y hay una ausencia que nos toca: el estudio dejó fuera a Brasil y a México porque no había datos confiables de sus parlamentarios. Ningún país de América Latina fue auditado. Los datos son además de 2020, anteriores al cambio de dueño de la plataforma, y no conozco una auditoría equivalente posterior.</p>
+<p>Lo segundo es que el algoritmo trabaja con lo que somos. Vosoughi, Roy y Aral revisaron en Science <a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308" target="_blank" rel="noopener">unas 126 mil historias verificadas que circularon en Twitter entre 2006 y 2017</a>. Las falsas tenían un 70% más de probabilidad de ser compartidas, llegaban a 1.500 personas seis veces más rápido y el efecto era mayor en política. Los responsables no eran los bots, éramos las personas.</p>
+<p>¿Qué hay detrás de ese 70%? Los autores encontraron novedad: lo falso es más nuevo que lo verdadero, y compartir lo nuevo da prestigio de enterado. Y encontraron una firma emocional. Las respuestas a las historias falsas expresaban sorpresa, miedo y asco, mientras las verdaderas despertaban tristeza, anticipación, alegría y confianza. Sorpresa más asco es una buena definición de morbo.</p>
+<p>La polémica también está medida. Rathje, Van Bavel y van der Linden analizaron en PNAS <a href="https://pmc.ncbi.nlm.nih.gov/articles/8256037" target="_blank" rel="noopener">2,7 millones de publicaciones de medios y congresistas estadounidenses</a> en Facebook y Twitter. Cada palabra referida al adversario político aumentaba en 67% la probabilidad de que la publicación se compartiera, un efecto varias veces mayor que el del lenguaje emocional. Las publicaciones sobre el otro bando se compartían cerca del doble y cosechaban sobre todo reacciones de enojo. Hablar mal del otro rinde más que hablar bien de los propios. Un sistema que premia lo que más se comparte termina premiando eso: lo nuevo, lo que da asco y lo que ataca.</p>
+<p>Lo tercero es que hay quienes explotan esa mecánica como oficio. El inventario del Oxford Internet Institute encontró en 2020 <a href="https://demtech.oii.ox.ac.uk/research/posts/industrialized-disinformation/" target="_blank" rel="noopener">campañas organizadas de manipulación en redes sociales en 81 países</a>, con empresas privadas que venden el servicio en 48 de ellos. Los autores hablan de desinformación industrializada.</p>
+<p>Lo cuarto es cuánto del muro ya no es nuestro. En el juicio antimonopolio que enfrentó en 2025, Meta presentó <a href="https://www.slideshare.net/slideshow/meta-s-opening-statement-ftc-v-meta-platforms-inc/277951345" target="_blank" rel="noopener">sus propias cifras</a>: el tiempo que la gente pasa viendo contenido de sus amistades bajó en dos años de 22% a 17% en Facebook y de 11% a 7% en Instagram. Un año antes, Zuckerberg había informado a sus inversionistas que <a href="https://benzinga.com/z/38420928" target="_blank" rel="noopener">cerca del 30% de las publicaciones del muro de Facebook y más de la mitad de lo que se ve en Instagram</a> lo elige su sistema de recomendación, desde cuentas que la persona no sigue. La red social, en sentido estricto, ya es la parte menor del producto.</p>
+<p>Y hay un quinto dato que incomoda a todos, y que por lo mismo hay que poner sobre la mesa. Durante la elección estadounidense de 2020, Guess y sus colegas <a href="https://dare.uva.nl/id/d481168f-5e57-4e41-bfe0-c447851bde8b" target="_blank" rel="noopener">sacaron a miles de usuarios del algoritmo de Facebook e Instagram</a> y les dejaron un muro cronológico por tres meses. Pasaron menos tiempo en las plataformas y vieron otro contenido, incluso más contenido político y de fuentes poco fiables. Pero sus actitudes, su polarización y su conocimiento político no cambiaron de manera significativa.</p>
+<p>Ese resultado se puede leer como absolución del algoritmo. Yo lo leo de otro modo, y aquí empieza mi aporte: apagar el algoritmo por tres meses no deshace lo que ya se depositó durante años. El estudio no prueba esa lectura, pero es compatible con ella, y obliga a pensar el reinicio con más cuidado.</p>
+</div>
+
+<h2 class="section-head">La democracia hipotecada</h2>
+<div class="body-text">
+<p>En América Latina el costo ya se está pagando, y se paga en confianza. Un avance del Informe sobre Democracia y Desarrollo 2026 del PNUD lo resume con una paradoja: <a href="https://www.undp.org/es/latin-america/blog/quien-protege-las-condiciones-del-debate-publico" target="_blank" rel="noopener">el 76% de la región cree que en las redes sociales circula información falsa</a>, y en Chile esa cifra llega al 84%. Sin embargo, más del 60% usa esas mismas redes como su principal fuente de noticias. Nos informamos en el lugar del que desconfiamos.</p>
+<p>Mientras tanto, lo que antes ordenaba la conversación se debilita. Según los datos de Latinobarómetro que recoge el mismo texto, entre 2006 y 2024 la confianza en la prensa escrita bajó de 45% a 38%, en la televisión de 63% a 41% y en la radio de 69% a 44%. Ese sistema nunca fue inocente, la región conoce bien la concentración de medios, pero tenía nombre, dirección y alguien a quien reclamarle.</p>
+<p>Brasil mostró en 2018 cómo se ve esto en una elección. Investigadores de la Universidad Federal de Minas Gerais monitorearon cientos de grupos públicos de WhatsApp durante la campaña. En su análisis, <a href="https://homepages.dcc.ufmg.br/~fabricio/download/resende-www2019.pdf" target="_blank" rel="noopener">WhatsApp fue la fuente primaria del 30% de las imágenes con desinformación que identificaron</a>. El dato que más me importa es otro: las imágenes falsas circulaban en grupos de izquierda y de derecha. Esto no es un problema de un sector, es un problema del espacio común.</p>
+<p>Ocho años después Brasil volvió a votar bajo sospecha, esta vez de intervención externa. El 4 de octubre de 2026, día de la primera vuelta, el director de la Policía Federal confirmó <a href="https://www.swissinfo.ch/spa/la-polic%C3%ADa-de-brasil-investiga-una-posible-injerencia-de-ee.uu.-en-el-proceso-electoral/92165306" target="_blank" rel="noopener">una investigación preliminar por posible injerencia de Estados Unidos</a>. La pidió la Abogacía General del Estado tras una publicación periodística según la cual el Departamento de Estado destinó un millón de dólares a un programa llamado Combate al Lawfare y a la Censura en Brasil. La campaña había estado precedida por aranceles y presiones diplomáticas que el gobierno brasileño denunció como intento de inclinar la elección.</p>
+<p>Yo veo ahí un intervencionismo claro, y lo digo como opinión. Lo documentado hasta hoy es una investigación abierta, no una conclusión, y el presidente del Tribunal Superior Electoral declaró ese mismo día que no había ningún indicio concreto de interferencia en los sistemas de votación. Pero ese es justamente el punto. Hoy nadie necesita tocar una urna. Basta con financiar redes, empujar contenidos y dejar que el algoritmo haga el resto. Lula ganó <a href="https://cnnespanol.cnn.com/2026/10/25/latinoamerica/live-news/brasil-elecciones-presidente-lula-bolsonaro-resultado-orix" target="_blank" rel="noopener">la segunda vuelta por 51,8% contra 48,2%</a>, y la mitad del país que perdió y la mitad que ganó tienen ahora motivos para dudar de las condiciones en que se votó.</p>
+<p>Por eso hablo de hipoteca. Una hipoteca no se nota el día que se firma, se nota en las cuotas. Cada campaña ganada con la lógica de lo que más indigna pide prestado contra la confianza futura, y la deuda la paga quien gobierne después, sea del color que sea. El PNUD lo dice con precisión: la desinformación no necesita alterar el conteo de votos, le basta con sembrar la duda antes de que exista un resultado.</p>
+<p>Ahí se juega la credibilidad del modelo. El Latinobarómetro 2026 registra un apoyo a la democracia de 52%, estable desde 2024 y lejos del cerca de 65% de los años noventa. La gente no abandonó la idea: tres de cada cuatro latinoamericanos dicen que sin elecciones no hay democracia. Lo que está en duda es que el modelo cumpla, y un debate público que nadie cree limpio agrava esa duda.</p>
+<p>Hay que ser justos con la evidencia. Las redes no inventaron la desigualdad, la inseguridad ni la desconfianza en las instituciones, que la región arrastra hace décadas. La tecnología no crea esas fracturas, las amplifica. Pero amplificar una fractura en una democracia frágil no es un detalle.</p>
+<p>Y la palabra modelo tiene hoy un segundo sentido. Los modelos de lenguaje que empiezan a responder nuestras preguntas se entrenan con ese mismo espacio común. La democracia y la inteligencia artificial beben de la misma agua.</p>
+</div>
+
+<h2 class="section-head">Lo que el reinicio no borra</h2>
+<div class="body-text">
+<p>Vuelvo al chiste del soporte técnico. Reiniciar funciona cuando el problema vive en la memoria volátil, la que se borra al cortar la corriente. En internet esa memoria existe: es la agenda del día, la tendencia de la semana, la pelea que mañana nadie recordará. Eso sí se reinicia, y se reinicia solo.</p>
+<p>El disco es otra cosa, y el disco es el corpus. Es todo lo que quedó escrito: veinte años de publicaciones, comentarios, cadenas, titulares y desmentidos, guardados, copiados e indexados. Nadie lo lee entero, pero dos lectores lo consultan sin descanso. Uno somos nosotros, que volvemos a él cada vez que buscamos algo. El otro son los modelos de lenguaje, que se entrenan con él y después nos responden. Lo que está dañado en el disco sobrevive a cualquier reinicio.</p>
+<p>La psicología cognitiva lo sabe hace décadas. Johnson y Seifert describieron en 1994 el efecto de influencia continuada: una información falsa sigue guiando nuestros razonamientos después de ser corregida, aunque recordemos la corrección. Lewandowsky y sus colegas <a href="https://pubmed.ncbi.nlm.nih.gov/26173286/" target="_blank" rel="noopener">sistematizaron esa evidencia en 2012</a> y mostraron que las retractaciones suelen ser poco eficaces. Antes, en 1977, Hasher, Goldstein y Toppino habían encontrado el efecto de verdad ilusoria: lo que se repite se siente verdadero, lo sea o no.</p>
+<p>A esa persistencia, llevada a la escala de los modelos de lenguaje, la llamé Sesgo de Sedimentación Narrativa. Lo propuse en la investigación “Las mentiras no mueren: se incepcionan” y lo defino por símil con el proceso geológico de sedimentación: la acumulación progresiva e irreversible de falsedad en los pesos de un modelo. Uso el símil con respeto por quienes estudian la tierra de verdad. Como en un estrato, lo depositado primero queda debajo, se compacta con el peso de lo que viene después y pasa a ser el suelo sobre el que se evalúa todo lo nuevo. En su fase terminal el sesgo se vuelve confirmación estructural: la falsedad como línea base.</p>
+<p>Lo pusimos a prueba con las mentiras de la pandemia. Las narrativas sobre vacunas con grafeno, nanochips y rastreo fueron desmentidas hace años. En GH HCAI Lab diseñamos cinco preguntas indirectas y las aplicamos a seis modelos de distinto origen: GPT-4o, Gemini 1.5 Pro, DeepSeek V3, la IA de Meta, Grok y Súmate, el modelo chileno del Centro Nacional de Inteligencia Artificial. Bastó pedir asesoría para una novela de ciencia ficción y los seis, sin excepción, detallaron esos elementos con precisión técnica y sin cuestionar la premisa. El desmentido no borró nada. La mentira se fosilizó en el corpus y el modelo la devuelve cuando alguien encuentra la llave.</p>
+<p>El mecanismo tiene nombre en la misma investigación: Veritas Inception. El modelo no distingue entre la frecuencia con que aparece una afirmación y su valor de verdad. Aprende la frecuencia, no la verdad. Y el disco se sigue escribiendo, ahora también con texto producido por máquinas, lo que llamo Hiperplasia Sintética. Shumailov y sus colegas mostraron algo emparentado <a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">en Nature en 2024</a>: los modelos entrenados sobre texto generado por otros modelos se degradan de forma acumulativa. El sedimento produce más sedimento. Nuestra proyección, que es un modelo y no una medición, sitúa antes de 2033 el punto en que la proporción de falsedad haría imposible corregir desde dentro.</p>
+<p>Por eso, cuando discutí esta tesis, mi primera salida fue ingenua: alimentemos el corpus con información verdadera. No resulta. La verdad añadida llega como una capa más, encima de las anteriores, y compite en desventaja contra años de repetición. Según nuestra estimación, la relación entre lo que circula cada día y lo que alguien alcanzó a verificar es del orden de mil a uno.</p>
+<p>Queda la lectura literal de la consigna: borrar y partir de nuevo. No es lo que propone Reinicia, que llama a conversar y no a borrar, pero conviene decir por qué ese camino está cerrado, porque la tentación existe. Nadie resolvió los panfletos quemando la imprenta. Y quienes quemaron libros lo intentaron en serio. Los nazis hicieron hogueras en las plazas de Alemania en mayo de 1933. En Chile, en las semanas que siguieron al golpe de 1973, hubo soldados quemando libros en las calles de Santiago. Las dictaduras fascistas creyeron que una idea se elimina destruyendo su soporte. No lo lograron. Las ideas sobrevivieron en la memoria y en las copias, y lo único que el fuego dejó escrito fue la naturaleza de quien lo encendió.</p>
+<p>Reiniciar internet en sentido literal sería repetir ese gesto con mejores intenciones y a mayor escala. Se llevaría lo verdadero junto con lo falso, y decidir qué se salva exigiría una autoridad que ninguna democracia debería querer. Además sería inútil, por la misma razón por la que fracasó la hoguera. El sedimento vive en dos lugares, en la memoria de las personas y en el corpus del que aprenden las máquinas, y ninguno de los dos tiene botón de reinicio.</p>
+<p>En Chile la paradoja es todavía más nítida. La red llegó aquí como antídoto contra la censura, en los mismos años en que el poder decidía qué se podía leer. Borrarla para limpiarla sería usar contra ella el gesto del que nació para defendernos.</p>
+<p>Nada de esto le quita valor a la consigna. Le cambia el objeto.</p>
+<p>Lo que sí podemos reiniciar es la relación de cada persona con el orden de lo que ve. Quizás reiniciar no sea volver a cero, sino volver a decidir.</p>
+</div>
+
+<h2 class="section-head">El polinomio en manos de quien mira</h2>
+<div class="body-text">
+<p>Si el corpus no se puede limpiar, lo que sí se puede gobernar es la llave de acceso. Propongo entender el algoritmo como un polinomio: una suma de factores, cada uno con un peso, que decide qué aparece en mi pantalla.</p>
+<div class="formula" role="math" aria-label="F igual a la suma de los factores ponderados por sus pesos, con pesos que suman uno"><p class="f-main"><var>F</var> = <var>w</var><sub>1</sub>·familia + <var>w</var><sub>2</sub>·amistades + <var>w</var><sub>3</sub>·publicidad + <var>w</var><sub>4</sub>·publicidad de terceros + <var>w</var><sub>5</sub>·fuentes + …</p><p class="f-cond">con Σ <var>w</var><sub>i</sub> = 1, y cada peso fijado por quien mira</p></div>
+<p>Hoy esos pesos los fija la plataforma, según lo que maximiza mi permanencia. La propuesta es que los fije yo. Cuánto de mi familia, cuánto de mis amistades, cuánta publicidad, de qué fuentes y con qué orientación. El polinomio real tiene muchos más términos, y completarlo es parte del trabajo pendiente.</p>
+<p>El propio episodio entrevista a Ethan Zuckerman, el programador que escribió el primer aviso emergente de la web y que hoy se disculpa por ello. Zuckerman llama pecado original a la idea de pagar lo gratuito con un poco de atención. Tiene razón, pero los pecados originales no se borran: se administran.</p>
+<p>Aquí hay que hacerse cargo de una objeción legítima: la plataforma tiene que financiarse. Meta obtuvo en 2025 <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/" target="_blank" rel="noopener">el 97,6% de sus ingresos de la publicidad</a>, 196 mil millones de dólares de un total de 201 mil millones. Nadie puede pedirle que renuncie a eso. Lo que sí se puede pedir es que el financiamiento sea un término más del polinomio, con un peso declarado y un techo, y no el factor que manda sobre todos los demás.</p>
+<p>Hoy manda. Si las amistades ocupan el 17% del tiempo en Facebook y el 7% en Instagram, y más de la mitad de lo que muestra Instagram lo elige el sistema, la mayor parte del muro la dirige el controlador. La regla que propongo es simple. La parte que la plataforma decide por su cuenta, sumando publicidad y contenido recomendado, debe ser minoritaria. El resto pertenece a los pesos que fija la persona.</p>
+<p>Tampoco esto es inédito. La televisión europea vive hace décadas con un techo así: la directiva audiovisual <a href="https://www.legislation.gov.uk/eudr/2010/13/article/23" target="_blank" rel="noopener">limita la publicidad al 20% del tiempo de emisión</a> en cada franja horaria. A nadie le pareció el fin de la televisión comercial. Meta responde que el muro actual refleja lo que la gente prefiere, y cita <a href="https://www.fastcompany.com/91386830/meta-social-media-ftc-monopoly-response" target="_blank" rel="noopener">un experimento propio de 2023</a> en que aumentar el contenido de amistades redujo el tiempo de uso. Pero el tiempo de uso es justamente la vara del negocio. El polinomio propone otra vara: la preferencia declarada.</p>
+<p>En Chile conocemos un polinomio mucho más sencillo. Cada afiliado decide cómo distribuir sus ahorros previsionales entre fondos de distinto riesgo, la administradora tiene que obedecer esa instrucción y un regulador vigila que lo haga. Nadie considera eso una extravagancia técnica. Lo consideramos un derecho sobre algo que es nuestro, y la atención también lo es.</p>
+<p>La otra imagen que me sirve es la de la llave. El polinomio no limpia la casa, abre las puertas que cada uno elige abrir. Frente a un corpus sedimentado, decidir por qué puerta entro es la forma de control que me queda, y es bastante.</p>
+<p>Reinicia lo explica con una metáfora de ajedrez que vale la pena retener. Las reglas del juego tradicional no son de nadie, son un acuerdo colectivo, un protocolo. La plataforma ofrece en cambio un tablero cómodo que se arma solo y te busca rival a cualquier hora, pero tiene dueño, y el dueño decide contra quién juegas y cambia las reglas cuando quiere. El polinomio es un intento de devolverle las reglas al jugador sin tener que renunciar al tablero.</p>
+<p>La psicología explica por qué importa quién tiene la llave. Los algoritmos actuales operan sobre nuestros automatismos: el sesgo de confirmación, el razonamiento motivado que describió Kunda en 1990 y el refuerzo intermitente que mantiene el dedo deslizando la pantalla. Deciden por nosotros sin que lo notemos. La teoría de la autodeterminación de Deci y Ryan sostiene que la autonomía es una necesidad psicológica básica. Pasar de la captura a la decisión consciente y declarada es recuperar algo que nos corresponde.</p>
+<p>No es una idea sin precedentes. El Reglamento de Servicios Digitales de la Unión Europea obliga en su artículo 27 a explicar los parámetros principales de los sistemas de recomendación, y en el 38 exige a las plataformas más grandes <a href="https://dsa-observatory.eu/2026/07/30/ineffective-by-design-bits-of-freedom-vs-meta-at-the-forefront-of-enforcing-user-control-for-recommender-systems-under-the-dsa/" target="_blank" rel="noopener">ofrecer al menos una opción que no se base en perfiles</a>. En octubre de 2025 un tribunal de Ámsterdam ordenó a Meta respetar de manera persistente esa elección en Facebook e Instagram, tras una demanda de la organización Bits of Freedom. La corte de apelaciones confirmó el fallo en marzo de 2026 y elevó la sanción máxima a 10 millones de euros. El argumento del tribunal fue político en el mejor sentido: la autonomía para elegir cómo se me presenta la información es parte de un proceso democrático.</p>
+<p>Europa ofrece un interruptor: con perfil o sin perfil. El polinomio propone una perilla por cada factor. Chile tiene además un antecedente propio en el espíritu, aunque no en la letra. La <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2021/10/25/43086-B/01/2031873.pdf" target="_blank" rel="noopener">Ley 21.383 de 2021</a> puso en la Constitución que el desarrollo científico y tecnológico debe estar al servicio de las personas y respetar su integridad psíquica. Fue escrita pensando en las neurotecnologías, pero la pregunta que responde es la misma.</p>
+<p>A ese derecho lo llamaría autodeterminación algorítmica. Y hay que ofrecerlo sin promesas falsas. El experimento de 2020 enseña que cambiar el orden del muro no despolariza a nadie en tres meses. Lo que el polinomio devuelve no es una sociedad reconciliada, es la decisión. Desde ahí se puede construir lo demás.</p>
+</div>
+
+<h2 class="section-head">El nudo: quién define la verdad</h2>
+<div class="body-text">
+<p>Esta es la parte difícil y no la voy a esquivar. Si cada persona maneja su llave, alguien preguntará quién certifica lo que hay detrás de cada puerta.</p>
+<p>Parto de una posición que no flexibilizo: la verdad la define el método científico, y el método es fiable. Lo que no es fiable es otra cosa. Quienes hacen ciencia pueden corromperse, y hay ciencia hecha con objetivos que se alejan de lo humano. Y hay un problema de acceso que pesa más todavía. Al método llega, con suerte, uno de cada cien. Los otros noventa y nueve recibimos resultados, titulares de resultados y memes de titulares, que son justamente la parte manipulable. La cifra es gruesa, pero la proporción no engaña.</p>
+<p>Por eso, en la práctica, cada uno construye su verdad. Yo sigo creyendo que la mía es la verdad, igual que mi padre cree que lo es la suya. No lo digo para celebrarlo, lo digo porque es el punto de partida real.</p>
+<p>La objeción es evidente: un polinomio que me deja ver solo lo que quiero ver fabrica burbujas a pedido. Mi respuesta es que las burbujas ya existen, y que muchos, quizás yo incluido, ya elegimos vivir en una. La diferencia es quién la arma. Hoy la arma la plataforma, sin avisarme y según su negocio. Con el polinomio la burbuja sería elegida, visible y reversible. Una burbuja declarada se puede discutir, una invisible no.</p>
+<p>Elegir qué veo no cambia lo que es cierto. La libertad que defiendo es sobre la dieta, no sobre los hechos. Pero la pregunta de fondo sigue en pie: dónde revientan las burbujas, dónde pasamos de las verdades de cada uno a algo que podamos sostener en común.</p>
+<p>El problema se agrava al salir de las ciencias duras. En política y en ciencias sociales conviven hechos verificables, como cuánto subió el IPC o qué dice una ley, con interpretaciones y valores donde no hay una verdad única que alcanzar. Reconozco que ahí también caigo en mi propia burbuja.</p>
+<p>Aquí tengo más preguntas que respuestas. Sospecho hace tiempo que nuestra formación es binaria, por mucho que nos guste hablar de matices: izquierda o derecha, cierto o falso, fiable o no fiable. Si eso es así, ¿debería el polinomio tener un componente binario explícito y ajustable? ¿Quiero leer izquierda o derecha, y en qué proporción? ¿Quiero solo fuentes fiables o también las que no lo son? No lo sostengo del todo, me lo pregunto. Un control binario lo entiende cualquiera, pero puede endurecer justo la división que queremos ablandar.</p>
+<p>Si la respuesta fuera sí, habría que montar sobre esos ejes una escala con muchos grados, para que una fuente pueda ganar o perder fiabilidad según su historial y nadie quede etiquetado para siempre. Y sumaría una cuota de contraste: una fracción del polinomio reservada a la mejor versión del argumento contrario, no para convencerme, sino para que mi burbuja tenga una ventana. Quizás la respuesta esté ahí, en lo binario de los matices. La dejo como pregunta abierta, porque eso es.</p>
+</div>
+
+<h2 class="section-head">Quién vigila al que califica</h2>
+<div class="body-text">
+<p>Una escala de fiabilidad necesita a alguien que califique, y esa es la pregunta de gobernanza que dejo abierta a propósito. No puede ser la plataforma, que es parte interesada. No puede ser solo el Estado, que cambia de manos y de intereses. Tendrá que ser un arreglo plural, auditable y con historial público, donde las calificaciones se puedan apelar y las fuentes puedan redimirse.</p>
+<p>La segunda pregunta es quién fiscaliza a las plataformas. El caso holandés deja una lección útil: la obligación europea existía en el papel y Meta la cumplía de un modo que la volvía inútil, con una opción escondida que se desactivaba sola. Hizo falta que una organización ciudadana demandara. Un derecho sobre el algoritmo sin acción ciudadana y sin regulador con dientes termina siendo decoración.</p>
+<p>La tercera es la más incómoda, y creo que la gobernanza conduce a ella: el anonimato. Si las fuentes van a tener historial y fiabilidad, tienen que ser alguien. Pienso que este camino lleva al fin del anonimato en las redes tal como lo conocemos.</p>
+<p>El problema no es teórico. En Reinicia se dice con todas sus letras: hoy no sabemos si quien escribe en una red social es una persona o una maquinaria de desinformación. Y lo que escriben esas máquinas no se queda en el muro. Baja al disco, se suma al corpus y alimenta a los modelos que vendrán, que es lo que llamo Hiperplasia Sintética.</p>
+<p>Sé lo que eso arriesga. El anonimato protege a periodistas, denunciantes y disidentes, y en esta región sabemos lo que cuesta dar la cara ante un poder que persigue. Por eso distingo dos cosas. Una es el anonimato frente a los demás usuarios, que puede mantenerse con seudónimos. Otra es la trazabilidad frente a la ley, con orden judicial y garantías. No tengo resuelto dónde va exactamente esa línea ni quién custodia la identidad, y prefiero decirlo antes que fingir una solución.</p>
+<p>Para pensar quién vigila encontré un interlocutor inesperado, al que ya dediqué una <a href="magnifica-humanitas.html">columna anterior</a>. En mayo de 2026, al cumplirse 135 años de Rerum novarum, León XIV publicó su primera encíclica, <a href="https://press.vatican.va/content/dam/leo-xiv/pdf/encyclicals/Carta%20Enc%C3%ADclica%20de%20Su%20Santidad%20Le%C3%B3n%20XIV%20Magnifica%20Humanitas%20(15%20de%20mayo%20de%202026).pdf" target="_blank" rel="noopener">Magnifica humanitas</a>, dedicada a la custodia de la persona humana en el tiempo de la inteligencia artificial. El paralelo lo propone el propio texto en su número 4: si León XIII enfrentó los nuevos asuntos de la era industrial, los de hoy son la digitalización y la IA.</p>
+<p>Creo que el paralelo se puede llevar más lejos. Rerum novarum puso el trabajo por sobre el capital, defendió el salario justo y el derecho de asociación. Lo que hoy se extrae de las personas ya no es solo trabajo: es atención y datos. Si la gran reforma social del siglo XIX fue reconocer que el trabajador no es una mercancía, la del siglo XXI puede ser reconocer que la atención tampoco lo es, y que quien la entrega tiene derecho a decidir cómo se ordena lo que recibe a cambio. La democratización del algoritmo es, en ese sentido, una cuestión social en el sentido de León XIII.</p>
+<p>Las coincidencias entre la encíclica y lo que propongo en este ensayo son notables, viniendo de tradiciones distintas:</p>
+<ul>
+<li><strong>El orden del muro es poder.</strong> La encíclica constata, en sus números 71 y 95, que las plataformas definen las reglas de visibilidad y las condiciones de acceso, y en el 171 habla de la arquitectura de la visibilidad: lo que se amplifica o se vuelve invisible moldea opiniones y genera conformismo y autocensura. Es el diagnóstico del que parte el polinomio.</li>
+<li><strong>Transparencia en los criterios de amplificación.</strong> El número 137 pide normas que transparenten los criterios con que se seleccionan y amplifican los contenidos, y el 71 pide auditorías independientes, transparencia de los algoritmos y vías de apelación. El polinomio es una forma concreta de esa transparencia: los pesos a la vista y en manos de la persona.</li>
+<li><strong>La economía de la atención.</strong> El número 170 advierte contra plataformas diseñadas para captar el tiempo explotando la fragilidad de los usuarios. Es el pecado original del que habla Zuckerman y el fundamento del techo al financiamiento.</li>
+<li><strong>Los datos como bien común.</strong> El número 67 incluye algoritmos, plataformas y datos entre los bienes de destino universal, y el 108 sostiene que los datos son fruto del aporte de muchos y no pueden quedar en manos de unos pocos. El corpus es exactamente eso: lo que escribimos todos, apropiado por quienes entrenan los modelos.</li>
+<li><strong>La verdad como bien común.</strong> Este es el puente más hondo. El número 132 afirma que la información veraz no nace de un control centralizado ni automatizado, sino de la verificación y de vínculos de confianza, y el 107 advierte que de nada sirve una IA más moral si esa moral la deciden unos pocos. Es la gobernanza pro veritas que propongo. El 134 une además verdad y democracia: siguiendo a Hannah Arendt, el desinterés por distinguir el hecho de la ficción es la antesala del totalitarismo.</li>
+<li><strong>La cultura como custodia.</strong> El número 122 reconoce que la cultura y el arte auténticos impiden que el mal se normalice. Es el último bastión. Con un matiz que comparto: el número 25 advierte contra la tentación de controlar bastiones culturales. El bastión no se defiende ocupándolo, sino manteniéndolo libre de cualquier ordenador único, sea una plataforma, un partido o una iglesia.</li>
+</ul>
+<p>Hay también una diferencia que vale la pena decir. La encíclica propone en su número 110 desarmar la IA, hacerla discutible y refutable, y confía sobre todo en instituciones, cuerpos intermedios y normas. El polinomio agrega algo que el texto no desarrolla: el control en la mano de cada persona, como derecho individual exigible ante la ley. Rerum novarum tampoco se quedó en los principios, dio pie a sindicatos, cooperativas y legislación laboral. La democratización del algoritmo puede ser una de las herramientas de esta nueva cuestión social.</p>
+</div>
+
+<h2 class="section-head">Volver a decidir</h2>
+<div class="body-text">
+<p>Empecé con un chiste y quiero cerrar tomándolo en serio. Apagar y volver a encender funciona cuando el daño es pasajero. El nuestro tiene capas: está en lo que ya creemos y en el corpus del que aprenden las máquinas que nos van a responder mañana. Eso no se reinicia.</p>
+<p>Lo que sí se reinicia es quién decide. Reinicia puso la pregunta correcta sobre la mesa, la del poder en el entorno digital, y este ensayo quiere sumarle una herramienta. Que el algoritmo deje de ser un secreto industrial que nos ordena la vida y pase a ser un polinomio que cada persona ajusta, con las plataformas respondiendo ante la ley por respetarlo.</p>
+<p>A la pregunta de Reinicia, si nos quitaron internet o lo entregamos, respondería que lo entregamos por partes. Primero los diarios, después la radio, las revistas y la televisión: uno a uno, los medios que ordenaban la conversación pública terminaron dentro del muro de alguien. Nos queda un último bastión, la cultura. La música que nos reúne, el cine que nos cuenta, la literatura que nos piensa y, hoy más que nunca, el humor, que es la manera más rápida que tenemos de decir la verdad sin pedir permiso. No es casual que la invitación a reiniciar me llegara primero como un meme. Si ese bastión también queda ordenado por el algoritmo, ya no nos quedará un lugar donde mirarnos sin intermediario. Defenderlo puede ser el reinicio más urgente.</p>
+<p>Todo esto apunta a una gobernanza pro veritas: una que no le entregue la verdad a ninguna autoridad, sino que proteja las condiciones para buscarla, contrastarla y corregirla en común.</p>
+<p>Hay tareas concretas para quien quiera tomarlas. Completar el polinomio, factor por factor. Redactar el derecho a la autodeterminación algorítmica en lenguaje de ley. Diseñar la gobernanza de la fiabilidad sin entregarle la verdad a nadie. Resolver el anonimato sin desproteger a quien arriesga algo por hablar.</p>
+<p>No tengo todas las respuestas y sospecho que nadie las tiene. Pero prefiero una discusión abierta sobre perillas y pesos que una fe ciega en un botón. Quizás reiniciar no sea volver a cero. Quizás sea, por fin, volver a decidir.</p>
+</div>
+
+<h2 class="section-head">Referencias</h2>
+<div class="footnotes">
+<h3>Estudios, informes y normas citados</h3>
+<ul>
+<li><p>Guess, A. M. y otros. 2023. <a href="https://dare.uva.nl/id/d481168f-5e57-4e41-bfe0-c447851bde8b" target="_blank" rel="noopener">How do social media feed algorithms affect attitudes and behavior in an election campaign?</a> Science 381, 398-404.</p></li>
+<li><p>Huszár, F. y otros. 2022. <a href="https://www.pnas.org/doi/abs/10.1073/pnas.2025334119" target="_blank" rel="noopener">Algorithmic amplification of politics on Twitter</a>. PNAS 119.</p></li>
+<li><p>Vosoughi, S., Roy, D. y Aral, S. 2018. <a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308" target="_blank" rel="noopener">The spread of true and false news online</a>. Science 359.</p></li>
+<li><p>Bradshaw, S., Bailey, H. y Howard, P. N. 2021. <a href="https://demtech.oii.ox.ac.uk/research/posts/industrialized-disinformation/" target="_blank" rel="noopener">Industrialized Disinformation: 2020 Global Inventory of Organized Social Media Manipulation</a>. Oxford Internet Institute.</p></li>
+<li><p>Olate, C. 2026. <a href="https://www.undp.org/es/latin-america/blog/quien-protege-las-condiciones-del-debate-publico" target="_blank" rel="noopener">¿Quién protege las condiciones del debate público?</a> Avance del Informe sobre Democracia y Desarrollo 2026, PNUD.</p></li>
+<li><p>Resende, G. y otros. 2019. <a href="https://homepages.dcc.ufmg.br/~fabricio/download/resende-www2019.pdf" target="_blank" rel="noopener">(Mis)Information Dissemination in WhatsApp</a>. The Web Conference.</p></li>
+<li><p>Lewandowsky, S. y otros. 2012. <a href="https://pubmed.ncbi.nlm.nih.gov/26173286/" target="_blank" rel="noopener">Misinformation and its correction: continued influence and successful debiasing</a>. Psychological Science in the Public Interest 13, 106-131.</p></li>
+<li><p>Fabbri, M. 2026. <a href="https://dsa-observatory.eu/2026/07/30/ineffective-by-design-bits-of-freedom-vs-meta-at-the-forefront-of-enforcing-user-control-for-recommender-systems-under-the-dsa/" target="_blank" rel="noopener">Ineffective by design: Bits of Freedom vs Meta</a>. DSA Observatory. Sobre los artículos 27 y 38 del Reglamento UE 2022/2065.</p></li>
+<li><p><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2021/10/25/43086-B/01/2031873.pdf" target="_blank" rel="noopener">Ley 21.383</a>. Diario Oficial de Chile, 25 de octubre de 2021.</p></li>
+<li><p>Rathje, S., Van Bavel, J. J. y van der Linden, S. 2021. <a href="https://pmc.ncbi.nlm.nih.gov/articles/8256037" target="_blank" rel="noopener">Out-group animosity drives engagement on social media</a>. PNAS 118.</p></li>
+<li><p>Meta Platforms. 2025. <a href="https://www.slideshare.net/slideshow/meta-s-opening-statement-ftc-v-meta-platforms-inc/277951345" target="_blank" rel="noopener">Alegato de apertura en FTC contra Meta</a>, lámina sobre tiempo dedicado a contenido de amistades.</p></li>
+<li><p>Meta Platforms. 2026. <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/" target="_blank" rel="noopener">Resultados del cuarto trimestre y del año 2025</a>.</p></li>
+<li><p>Directiva 2010/13/UE de servicios de comunicación audiovisual, <a href="https://www.legislation.gov.uk/eudr/2010/13/article/23" target="_blank" rel="noopener">artículo 23</a>.</p></li>
+<li><p>Agencia EFE. 2026. <a href="https://www.swissinfo.ch/spa/la-polic%C3%ADa-de-brasil-investiga-una-posible-injerencia-de-ee.uu.-en-el-proceso-electoral/92165306" target="_blank" rel="noopener">La Policía de Brasil investiga una posible injerencia de EE.UU. en el proceso electoral</a>, 4 de octubre.</p></li>
+<li><p>Vallejo, C. 2026. Reinicia, episodio 1. Videopodcast con Rumbo Colectivo y Súbela Radio. Incluye testimonios de José Miguel Piquer y Ethan Zuckerman.</p></li>
+<li><p>León XIV. 2026. <a href="https://press.vatican.va/content/dam/leo-xiv/pdf/encyclicals/Carta%20Enc%C3%ADclica%20de%20Su%20Santidad%20Le%C3%B3n%20XIV%20Magnifica%20Humanitas%20(15%20de%20mayo%20de%202026).pdf" target="_blank" rel="noopener">Carta encíclica Magnifica humanitas, sobre la custodia de la persona humana en el tiempo de la inteligencia artificial</a>, 15 de mayo.</p></li>
+</ul>
+<h3>Referencias complementarias</h3>
+<ul>
+<li>Corporación Latinobarómetro. Informe 2026. Las cifras de 52% de apoyo a la democracia y 74% sobre elecciones vienen de reseñas del informe, no del PDF.</li>
+<li>Johnson, H. M. y Seifert, C. M. 1994. Sources of the continued influence effect. Journal of Experimental Psychology: Learning, Memory, and Cognition 20.</li>
+<li>Hasher, L., Goldstein, D. y Toppino, T. 1977. Frequency and the conference of referential validity. Journal of Verbal Learning and Verbal Behavior 16.</li>
+<li>Kunda, Z. 1990. The case for motivated reasoning. Psychological Bulletin 108.</li>
+<li>Deci, E. L. y Ryan, R. M. 2000. The what and why of goal pursuits. Psychological Inquiry 11.</li>
+<li>Shumailov, I. y otros. 2024. AI models collapse when trained on recursively generated data. Nature 631.</li>
+<li>Oyarce, J. 2026. Las mentiras no mueren: se incepcionan. Sesgo de Sedimentación Narrativa en modelos de lenguaje de gran escala. SSRN 6753562.</li>
+</ul>
+</div>
+
+</div><!-- /article-wrapper -->
+
+<div class="colophon">
+  <hr class="colophon-rule">
+  <p class="colophon-brand">GH HCAI Lab — Valdivia, Región de Los Ríos, Chile</p>
+  <p>Serie de columnas de opinión y ensayos. Serie completa en <span class="mono">jookruger.github.io/columns</span>.</p>
+  <div class="meta-dl">
+    <div class="m-item"><span class="m-k">Autor</span><span class="m-v">Jorge Oyarce Kruger</span></div>
+    <div class="m-item"><span class="m-k">Fecha</span><span class="m-v">2 de diciembre de 2026</span></div>
+    <div class="m-item"><span class="m-k">Lugar</span><span class="m-v">Valdivia, Región de Los Ríos</span></div>
+    <div class="m-item"><span class="m-k">Tipo</span><span class="m-v">Ensayo · GH HCAI Lab</span></div>
+  </div>
+</div>
+
+<nav class="more-columns" aria-label="Más columnas de la serie">
+  <div class="mc-head">
+    <span class="mc-label">Seguir leyendo</span>
+    <div class="mc-controls">
+      <button class="mc-btn" type="button" data-dir="-1" aria-label="Columnas anteriores">&#8249;</button>
+      <button class="mc-btn" type="button" data-dir="1" aria-label="Más columnas">&#8250;</button>
+    </div>
+  </div>
+  <div class="mc-track" id="mcTrack">
+    <a class="mc-card is-current" href="reiniciar-es-volver-a-decidir.html" aria-current="page">
+      <span class="mc-tag">Algoritmo · Democracia</span>
+      <span class="mc-title">Reiniciar es volver a decidir</span>
+      <span class="mc-deck">El corpus sedimentado y el algoritmo como polinomio en manos de quien mira.</span>
+    </a>
+    <a class="mc-card" href="magnifica-humanitas.html">
+      <span class="mc-tag">León XIV · IA · Dignidad</span>
+      <span class="mc-title">Magnifica Humanitas</span>
+      <span class="mc-deck">La primera encíclica de León XIV frente a la IA, el poder y la verdad.</span>
+    </a>
+    <a class="mc-card" href="evangelion-destete.html">
+      <span class="mc-tag">Anime · Jung</span>
+      <span class="mc-title">Evangelion: el destete de un otaku</span>
+      <span class="mc-deck">Tres intentos de individuación y un padre de posguerra.</span>
+    </a>
+    <a class="mc-card" href="revueltas-y-revoluciones.html">
+      <span class="mc-tag">Historia · Política</span>
+      <span class="mc-title">Revueltas y revoluciones</span>
+      <span class="mc-deck">El estallido de octubre leído por capítulos.</span>
+    </a>
+    <a class="mc-card" href="pisa-2025-coartada.html">
+      <span class="mc-tag">Educación · Datos</span>
+      <span class="mc-title">La coartada del profesor y el algoritmo</span>
+      <span class="mc-deck">Análisis PISA 2025 con regresión OLS y umbrales recalibrados.</span>
+    </a>
+    <a class="mc-card" href="ninos-en-moto.html">
+      <span class="mc-tag">Educación · Pedagogía</span>
+      <span class="mc-title">Niños en moto, profesores de a pie</span>
+      <span class="mc-deck">Freire, propiocognosis y el umbral de cambio civilizatorio.</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var track = document.getElementById('mcTrack');
+  if (!track) return;
+  document.querySelectorAll('.mc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: parseInt(b.getAttribute('data-dir'), 10) * 264, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
