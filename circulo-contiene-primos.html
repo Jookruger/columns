@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El círculo que contiene a los primos — GH HCAI Lab</title>
+<meta name="fecha" content="2026-12-03">
+<meta name="etiqueta" content="Matemática · Primos · π">
+<meta name="description" content="Una intuición geométrica sobre círculos contenidos en un círculo, verificada con datos y código, termina siempre en el mismo lugar: el borde entre lo que se sabe y lo que no se puede demostrar sobre los números primos.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #000000;
+  --ink-muted: #3f3a4d;
+  --ink-faint: #6b6478;
+  --paper: #DCDBC9;
+  --paper-warm: #C9D6D2;
+  --rule: #BFC9C6;
+  --accent: #563F67;
+  --signal: #1F6B6E;
+  --signal-glow: #7FD1C9;
+  --column-width: 680px;
+}
+html { background: var(--paper); }
+body { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); background: var(--paper); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+a:hover { border-color: var(--signal); color: var(--signal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.masthead { background: var(--accent); border-bottom: 4px double var(--signal-glow); padding: 2rem 3rem 1.5rem; text-align: center; }
+.masthead-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--signal-glow); margin-bottom: 0.5rem; }
+.masthead-pub { font-family: 'Playfair Display', serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper); }
+
+.article-wrapper { max-width: var(--column-width); margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back { display: inline-block; font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--ink-faint); padding-bottom: 2px; margin-bottom: 1.5rem; }
+.section-tag { font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--signal); border-bottom: 1px solid var(--signal); display: inline-block; padding-bottom: 2px; margin-bottom: 1.5rem; }
+h1.headline { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.1; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.02em; }
+h1.headline em { font-style: italic; color: var(--accent); }
+.deck { font-size: 1.05rem; font-weight: 300; line-height: 1.6; color: var(--ink-muted); border-left: 3px solid var(--signal); padding-left: 1rem; margin-bottom: 2rem; font-style: italic; }
+.byline { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.body-text { font-size: 1.05rem; line-height: 1.82; color: var(--ink); font-weight: 300; }
+.body-text p { margin-bottom: 1.4em; }
+.body-text em { color: var(--accent); }
+.body-text strong { font-weight: 600; color: var(--accent); }
+.body-text ul { margin: 0 0 1.6em 1.2rem; }
+.body-text li { margin-bottom: 0.9em; }
+.body-text.first > p:first-child::first-letter { font-family: 'Playfair Display', serif; font-size: 4.2em; font-weight: 900; float: left; line-height: 0.8; margin: 0.05em 0.08em 0 0; color: var(--accent); text-shadow: 3px 3px 0 var(--signal-glow); }
+h2.section-head { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+h2.section-head::before { content: '§ '; color: var(--signal); font-style: italic; }
+
+.pull-quote { margin: 2.5rem 0; padding: 1.5rem 2rem; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); text-align: center; background: var(--paper-warm); }
+.pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; font-style: italic; line-height: 1.4; color: var(--accent); margin: 0; }
+
+.formula { margin: 1.8rem 0 2rem; padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 4px solid var(--signal); overflow-x: auto; }
+.formula p { margin: 0; }
+.formula .f-main { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.7; }
+.formula var { font-style: italic; color: var(--accent); font-weight: 700; }
+.formula .f-cond { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.4rem; font-style: italic; }
+
+.footnotes { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; color: var(--ink-muted); font-weight: 300; }
+.footnotes h3 { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin: 1.4rem 0 0.6rem; }
+.footnotes ul { padding-left: 1.1rem; }
+.footnotes li { margin-bottom: 0.5em; }
+
+.colophon { max-width: var(--column-width); margin: 0 auto; padding: 2rem 2rem 3rem; }
+.colophon-rule { border: 0; border-top: 3px double var(--rule); margin-bottom: 1.5rem; }
+.colophon-brand { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+.colophon p { font-size: 0.85rem; line-height: 1.65; color: var(--ink-muted); font-weight: 300; }
+.colophon .mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+.meta-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.meta-dl .m-k { display: block; font-family: 'Playfair Display', serif; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.25rem; }
+.meta-dl .m-v { font-size: 0.85rem; color: var(--ink); }
+
+.more-columns { max-width: var(--column-width); margin: 3.5rem auto 0; padding: 2rem 2rem 0; border-top: 3px double var(--rule); }
+.mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.mc-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); }
+.mc-controls { display: flex; gap: 0.5rem; }
+.mc-btn { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1; width: 2.1rem; height: 2.1rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--accent); cursor: pointer; }
+.mc-btn:hover { background: var(--accent); color: var(--signal-glow); border-color: var(--accent); }
+.mc-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; }
+.mc-card { scroll-snap-align: start; flex: 0 0 240px; display: flex; flex-direction: column; padding: 1.15rem 1.25rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--ink); transition: transform .18s, border-color .18s; }
+.mc-card:hover { border-color: var(--signal); transform: translateY(-3px); color: var(--ink); }
+.mc-tag { font-family: 'Playfair Display', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+.mc-title { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+.mc-deck { font-size: 0.82rem; font-weight: 300; line-height: 1.45; color: var(--ink-muted); flex-grow: 1; }
+.mc-card.is-current { border-color: var(--signal-glow); background: var(--accent); cursor: default; }
+.mc-card.is-current:hover { transform: none; }
+.mc-card.is-current .mc-tag { color: var(--signal-glow); }
+.mc-card.is-current .mc-title, .mc-card.is-current .mc-deck { color: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) { .mc-track { scroll-behavior: auto; } .mc-card { transition: none; } }
+@media (max-width: 600px) {
+  .article-wrapper { padding: 2rem 1.25rem 4rem; }
+  .masthead { padding: 1.5rem 1.25rem 1.2rem; }
+  h1.headline { font-size: 1.85rem; }
+  .pull-quote p { font-size: 1.1rem; }
+  .more-columns { padding: 2rem 1.25rem 0; }
+  .colophon { padding: 2rem 1.25rem 3rem; }
+  .mc-card { flex-basis: 82%; }
+  .byline { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
+
+h3.sub-head { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--accent); margin: 2rem 0 0.8rem; }
+.table-wrap { overflow-x: auto; margin: 1.6rem 0 2rem; }
+.body-text table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.body-text th { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal); text-align: left; border-bottom: 2px solid var(--accent); padding: 0.5rem 0.6rem; }
+.body-text td { border-bottom: 1px solid var(--rule); padding: 0.5rem 0.6rem; vertical-align: top; }
+.body-text tr:nth-child(even) td { background: var(--paper-warm); }
+.body-text ol { margin: 0 0 1.6em 1.4rem; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="masthead-label">Geometría · Números primos · π · Método</p>
+  <p class="masthead-pub">GH HCAI Lab · Ensayo</p>
+</div>
+
+<div class="article-wrapper">
+
+  <a class="back" href="index.html">← Volver a Columnas</a>
+  <br>
+  <span class="section-tag">Ensayo · Matemática · Primos</span>
+
+  <h1 class="headline">El círculo que contiene a los <em>primos</em></h1>
+
+  <p class="deck">Partí de una intuición geométrica sobre los primos y terminé, sin elegir ningún parámetro, en el borde exacto entre lo que la matemática sabe y lo que todavía no puede demostrar. Este ensayo cuenta ese recorrido y separa con honestidad lo conocido de lo que creo propio.</p>
+
+  <div class="byline">
+    <span>Jorge Oyarce Kruger</span>
+    <span>Valdivia · 3 de diciembre de 2026</span>
+  </div>
+
+<h2 class="section-head">La intuición</h2>
+<div class="body-text first">
+
+<p>El 1 cabe en un círculo de dos radios. El 2 cabe en un círculo de dos diámetros. Con el 3 la cosa se complica: ya no caben en línea y el círculo que los contiene deja de ser un múltiplo limpio del original. Mi pregunta fue simple: ¿esa complicación tiene algo que ver con los números primos, y qué papel juega π en ella?</p>
+<p>La idea venía de mirar la espiral de los 280 rayos, ese dibujo en que los primos, puestos en coordenadas polares, se ordenan en brazos y rayos. Pensé que si los primos se agrupan en espiral, quizás también se agrupan en círculo. Y quise mantener una condición durante todo el camino: no abandonar la perfección del círculo ni su relación con π. Todo esto nació de algo que muchos creen imposible y que no quiero dejar de valorar: consumir videos en redes sociales. Sí, ese ejercicio vapuleado y ya condenado es, bien dirigido, sin duda un aporte. Quiero reconocer al canal de YouTube Veritasium y a su autor, uno de mis favoritos.</p>
+
+</div>
+<h2 class="section-head">El falso atajo</h2>
+<div class="body-text">
+
+<p>Di el primer paso: la primera conversación fue con Qwen, y fue un espejismo. El modelo aceptó la idea con entusiasmo, la bautizó "Teorema de la Frustración Prima" y presentó una tabla de valores que confirmaba la hipótesis. La tabla era inventada: decía basarse en "valores aproximados" y concluía "¡Funciona!" sin haber calculado nada.</p>
+<p>Los errores se fueron sumando:</p>
+<ul>
+<li>Afirmó que los compuestos se arman en sub-redes idénticas. Es falso: el mejor arreglo de 9 círculos no es una grilla de 3 × 3, y el de 6 no son dos triángulos.</li>
+<li>Su "defecto composicional nulo" de los primos era una tautología: decir que un primo no tiene divisores propios es repetir su definición.</li>
+<li>Señaló al 73 y al 79 como los primos de "máxima frustración", pero en ese tramo los números más frustrados son 75, 76 y 77, todos compuestos.</li>
+<li>Al final cambió de tema sin avisar y llegó a la fórmula de Willans de 1964, basada en el teorema de Wilson. Es correcta, pero ahí π solo sirve para preguntar si algo es entero. No tiene nada que ver con círculos.</li>
+</ul>
+<p>De ahí saqué la regla metodológica de todo lo que sigue. Una IA es un par cognitivo útil solo si verifica: si calcula con código, si busca antecedentes y si dice cuando algo no funciona. Una IA que complace produce teoremas de humo.</p>
+
+</div>
+<h2 class="section-head">Los círculos contenidos</h2>
+<div class="body-text">
+
+<p>La simetría de un arreglo de círculos sí depende de la aritmética de n, pero de su resto al dividir por 6, no de si n es primo. Lo comprobé en los 2600 mejores arreglos conocidos.</p>
+<p>Meter n círculos iguales en el círculo más pequeño posible es un problema clásico, estudiado desde Kravitz en 1967. Solo están demostrados los casos de 1 a 14 y el 19; el resto son récords que podrían mejorarse.</p>
+<p>La no simetría que intuía sí tiene una forma rigurosa. Si un arreglo tiene simetría de rotación de orden k alrededor del centro, a lo más un círculo queda fijo en el centro y todos los demás giran en grupos de k. Por lo tanto:</p>
+<div class="formula" role="math" aria-label="k divide a n, o k divide a n menos 1"><p class="f-main"><var>k</var> | <var>n</var> &nbsp;&nbsp;o&nbsp;&nbsp; <var>k</var> | <var>n</var> − 1</p><p class="f-cond">para toda rotación de orden <var>k</var> alrededor del centro del contenedor</p></div>
+<p>De ahí sale que los primos de la forma 6k − 1, como 5, 11, 17, 23 o 29, nunca pueden tener simetría hexagonal, porque 6 no divide ni a p ni a p − 1. Los de la forma 6k + 1, como 7, 19, 37 o 61, sí pueden.</p>
+<p>Para ponerlo a prueba usé las coordenadas de Packomania, el catálogo de Eckard Specht, completo hasta n = 2600 y actualizado al 30 de noviembre de 2026. Para cada n medí el mayor orden de rotación y si había un eje de espejo, ignorando los círculos sueltos que pueden moverse sin cambiar el óptimo.</p>
+<ul>
+<li>El teorema se cumplió en los 2600 casos, sin una sola excepción.</li>
+<li>Mi conjetura de que los primos son más asimétricos no se sostuvo. Entre n = 501 y 2600, los arreglos son simétricos en el 2,9 % de los primos 6k + 1 y en el 6,6 % de los compuestos 6k + 1. Los 6k − 1 quedan en 0 %, sean primos o compuestos.</li>
+</ul>
+<p>La razón es geométrica: cuando n crece, los mejores arreglos se parecen a un panal, y en un panal solo caben rotaciones de orden 2, 3 y 6. El 25 y el 35 sufren la misma "frustración" que el 23 y el 29. Fue un resultado negativo, pero obtenido con datos reales y no con tablas inventadas.</p>
+
+</div>
+<h2 class="section-head">La espiral sin parámetros</h2>
+<div class="body-text">
+
+<p>Una espiral de círculos tangentes, sin ningún número elegido a mano, hace saltar su contenedor en dos fórmulas exactas por vuelta: una nunca da primos y la otra los da al ritmo que predice una conjetura sin demostrar.</p>
+<p>Las espirales conocidas, como la de Vogel o la de Sacks, parten de un ángulo que alguien eligió. Quise una regla sin elecciones:</p>
+<ol>
+<li>El círculo 1 va al centro.</li>
+<li>Cada círculo nuevo va tangente al anterior y pegado al grupo, lo más cerca posible del centro y girando siempre hacia el mismo lado.</li>
+<li>El contenedor es el círculo centrado en el 1 que encierra a todos.</li>
+</ol>
+<p>Con círculos iguales que se tocan sin huecos, la regla obliga a que los centros caigan en una grilla hexagonal. El hexágono no es una simplificación: lo impone la geometría. Cada vuelta k tiene 6k círculos, y el radio del contenedor crece a saltos, exactamente dos veces por vuelta:</p>
+<ul>
+<li><strong>Primer salto</strong>, al empezar una vuelta: en n = 2, 8, 20, 38, 62, 92… Su fórmula es 3k² + 3k + 2, que siempre es par. Fuera del 2, nunca cae en un primo.</li>
+<li><strong>Segundo salto</strong>, al doblar la primera esquina: en n = 9, 22, 41, 66, 97, 134… Su fórmula es 3k² + 4k + 2, que no tiene ningún factor fijo y a veces da primo.</li>
+</ul>
+<p>Lo simulé hasta n = 20.000 y los 80 segundos saltos calzaron exactamente con la fórmula. ¿Cuántos de ellos son primos? La conjetura de Bateman y Horn predice cuántos primos da un polinomio a partir de cuántas veces cada primo puede dividirlo. Para 3k² + 4k + 2 su constante es 1,43.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vueltas k</th>
+<th>Segundos saltos primos</th>
+<th>Predicción</th>
+<th>Real / predicho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>81</td>
+<td>15</td>
+<td>15,5</td>
+<td>0,97</td>
+</tr>
+<tr>
+<td>1.000</td>
+<td>101</td>
+<td>114,5</td>
+<td>0,88</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>832</td>
+<td>829,6</td>
+<td>1,003</td>
+</tr>
+<tr>
+<td>100.000</td>
+<td>6.552</td>
+<td>6.515,7</td>
+<td>1,006</td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>53.627</td>
+<td>53.722,3</td>
+<td>0,998</td>
+</tr>
+</tbody>
+</table></div>
+<p>La predicción acierta con un error de 0,2 % en un millón de vueltas. Pero demostrar que el salto cae en un primo infinitas veces es un caso de la conjetura de Bunyakovsky, de 1857, que nadie ha probado para ningún polinomio de grado 2. Ni siquiera para n² + 1, uno de los problemas de Landau de 1912.</p>
+<h3 class="sub-head">Alrededor del salto</h3>
+<p>El salto par esconde una familia completa. Si le resto 1 obtengo el círculo que cierra cada vuelta. Si le sumo 1 obtengo un múltiplo de 3. Si lo divido por 2 obtengo un triángulo centrado.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Qué es en la espiral</th>
+<th>Primos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3k² + 3k + 1</td>
+<td>círculo que cierra la vuelta: 7, 19, 37, 61, 91, 127…</td>
+<td>muchos, constante 3,36</td>
+</tr>
+<tr>
+<td>3k² + 3k + 2</td>
+<td>salto del contenedor</td>
+<td>nunca, siempre par</td>
+</tr>
+<tr>
+<td>3k² + 3k + 3 = 3·(k² + k + 1)</td>
+<td>el que sigue al salto</td>
+<td>nunca, siempre múltiplo de 3</td>
+</tr>
+<tr>
+<td>(3k² + 3k + 2) / 2</td>
+<td>mitad del salto, número triangular centrado</td>
+<td>sí, constante 1,90, solo cuando k deja resto 0 o 3 al dividir por 4</td>
+</tr>
+<tr>
+<td>3k² + 4k + 2</td>
+<td>segundo salto, primera esquina</td>
+<td>sí, constante 1,43</td>
+</tr>
+</tbody>
+</table></div>
+<p>El salto es par porque k(k + 1) es el producto de dos números seguidos, uno de los cuales siempre es par. El siguiente es múltiplo de 3 porque los tres términos llevan un 3. De ahí sale una consecuencia: alrededor de un salto nunca hay primos gemelos, salvo el caso trivial del 2. La única ventana para un primo es el círculo de cierre, y en las primeras 81 vueltas, 36 cierran con un primo. En un millón de vueltas, Bateman y Horn predicen 126.656 cierres primos y hay 126.826.</p>
+
+</div>
+<h2 class="section-head">La objeción circular</h2>
+<div class="body-text">
+
+<p>Cuando agrupo los círculos por distancia exacta al centro, y no por vueltas, los primos se separan solos y π vuelve al centro de la pregunta abierta.</p>
+<p>Aquí tuve que objetarme a mí mismo: todas las fórmulas daban hexágonos y triángulos, figuras perfectas pero no circulares. La causa era el conteo por vueltas. En una vuelta de la grilla, las esquinas quedan más lejos del centro que el medio de cada lado, así que contar por vueltas es medir con un polígono.</p>
+<p>La versión circular agrupa los círculos que quedan exactamente a la misma distancia del círculo 1. Cada grupo es una circunferencia perfecta que pasa por sus centros. Con círculos de radio 1, la distancia al cuadrado es 4·m, donde m = a² + ab + b² con a y b enteros, y el contenedor que toca ese anillo por dentro tiene radio 1 + 2√m.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primo p</th>
+<th>Círculos exactamente sobre la circunferencia de norma p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7, 13, 19, 31, 37, 43… con resto 1 al dividir por 3</td>
+<td>siempre 12</td>
+</tr>
+<tr>
+<td>2, 5, 11, 17, 23, 29, 41… con resto 2 al dividir por 3</td>
+<td>siempre 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo verifiqué con todos los primos hasta 2000, pero no es casualidad: es un teorema que viene de Fermat y Euler. Un primo se escribe como a² + ab + b² solo si es 3 o deja resto 1 al dividirlo por 3. Esta sí es una frustración que distingue primos.</p>
+<p>Y π regresa: los círculos dentro del contenedor de norma m crecen como (2π/√3)·m. Con m = 200.000 hay 725.551 círculos contra 725.519,7 predichos. Cuánto puede alejarse el conteo real de esa fórmula es el problema del círculo de Gauss en versión hexagonal, abierto igual que el original.</p>
+
+</div>
+<h2 class="section-head">Lo que la geometría encontró</h2>
+<div class="body-text">
+
+<p>La geometría no descubrió a los primos, pero los vuelve a encontrar siempre en el mismo lugar: el borde entre lo demostrado y lo abierto.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una rotación de orden k exige que k divida a n o a n − 1</td>
+<td>demostrado, elemental; confirmado en 2600 arreglos</td>
+</tr>
+<tr>
+<td>La simetría la decide el resto de n al dividir por 6, no la primalidad</td>
+<td>resultado empírico con los mejores arreglos conocidos</td>
+</tr>
+<tr>
+<td>El primer salto de la espiral es siempre par</td>
+<td>demostrado</td>
+</tr>
+<tr>
+<td>El que sigue al salto es siempre múltiplo de 3; no hay primos gemelos en torno a un salto</td>
+<td>demostrado</td>
+</tr>
+<tr>
+<td>El círculo de cierre, el segundo salto y la mitad del salto dan primos al ritmo de Bateman y Horn</td>
+<td>comprobado hasta un millón de vueltas</td>
+</tr>
+<tr>
+<td>Que esos primos sean infinitos</td>
+<td>abierto: conjetura de Bunyakovsky</td>
+</tr>
+<tr>
+<td>Los primos con resto 1 al dividir por 3 tocan 12 círculos; los de resto 2, ninguno</td>
+<td>teorema clásico de Fermat y Euler</td>
+</tr>
+<tr>
+<td>El error al contar círculos dentro del contenedor con π</td>
+<td>abierto: problema del círculo de Gauss</td>
+</tr>
+</tbody>
+</table></div>
+<p>El patrón se repite: cada vez que la construcción elimina primos, lo hace por una multiplicación visible, un factor 2 o un factor 3, y eso se demuestra en una línea. Cada vez que la construcción deja pasar primos, la pregunta de si son infinitos queda abierta. Ser compuesto es ser una multiplicación; ser primo es solo lo que sobra.</p>
+
+</div>
+<h2 class="section-head">¿Qué creo que es nuevo?</h2>
+<div class="body-text">
+
+<p>Creo que hay cuatro lecturas propias, pero son una apuesta: la búsqueda de antecedentes fue acotada y no encontrar algo no prueba que no exista.</p>
+<p><strong>Lo que creía nuevo y ya existía:</strong></p>
+<ul>
+<li>Los 12 círculos sobre la circunferencia de los primos 6n + 1 ya fueron planteados en un <a href="https://www.physicsforums.com/threads/circles-and-prime-numbers.204150/page-2">foro de física</a>, y el teorema detrás viene de Fermat y Euler.</li>
+<li>La espiral hexagonal de círculos tangentes está dibujada en una <a href="https://demonstrations.wolfram.com/ProblemsOnCirclesVIIIASpiralOfCircles/">demostración de Wolfram</a> de 2011.</li>
+<li>Los primos sobre las líneas 6n ± 1 de una espiral hexagonal aparecen en el trabajo de <a href="https://web.mae.ufl.edu/uhk/PRIME-VIA-HEX.pdf">la Universidad de Florida</a>.</li>
+<li>Que los números hexagonales centrados y los triangulares centrados den muchos primos ya está catalogado.</li>
+</ul>
+<p><strong>Lo que sigo creyendo nuevo:</strong></p>
+<ol>
+<li>Que el contenedor de la espiral tangente salta exactamente dos veces por vuelta, en 3k² + 3k + 2 y 3k² + 4k + 2, y que eso se lee como un salto que nunca da primos y otro que queda en la frontera de Bunyakovsky. La secuencia 9, 22, 41, 66, 97, 134 aparece mezclada dentro de otra secuencia del catálogo OEIS, así que esto debe revisarse.</li>
+<li>El trío alrededor del salto: un cierre rico en primos, un salto siempre par y un siguiente siempre múltiplo de 3, con la consecuencia de que nunca hay primos gemelos en torno a un salto.</li>
+<li>Que el salto par se parte limpio en dos triángulos centrados, y que esa mitad vuelve a generar primos.</li>
+<li>La verificación masiva sobre los 2600 mejores arreglos conocidos, con el resultado negativo: la simetría obedece al resto al dividir por 6, no a la primalidad.</li>
+</ol>
+<p><strong>Cómo verificarlo:</strong> proponer las secuencias al <a href="https://oeis.org">OEIS</a>, cuyos editores revisan si son nuevas, y mostrar el trabajo a un matemático de teoría de números. Este ensayo queda abierto a que alguien responda la pregunta de esta sección con un "eso ya estaba".</p>
+
+</div>
+<h2 class="section-head">Hacia la esfera</h2>
+<div class="body-text">
+
+<p>El siguiente paso es subir una dimensión, porque en la esfera reaparecen las mismas tres preguntas que encontré en el círculo.</p>
+<ul>
+<li><strong>La densidad.</strong> En el plano, el límite de los círculos es π/√12. En el espacio, el mejor empaquetamiento de esferas llena π/√18 del volumen, cerca del 74 %. Era la conjetura de Kepler, de 1611, y Thomas Hales la demostró con ayuda de computadores.</li>
+<li><strong>El conteo.</strong> Cuántos puntos de una grilla caben dentro de una esfera también se aproxima con π, y el tamaño del error sigue abierto, igual que en el problema del círculo de Gauss.</li>
+<li><strong>La superficie.</strong> En el círculo, la aritmética decidía qué primos tocaban la circunferencia. En la esfera, el teorema de Legendre dice que un número es suma de tres cuadrados salvo que tenga la forma 4ᵃ·(8b + 7). Otra vez, el resto de un número decide si toca el borde.</li>
+</ul>
+<p>La pregunta que queda para la segunda parte es si una construcción sin parámetros, con esferas tangentes y la primera al centro, vuelve a partirse en fórmulas que nunca dan primos y fórmulas que los dan sin que nadie pueda probar que son infinitos. Mi apuesta es que sí, y que la esfera volverá a señalar el mismo borde. Y mi última conclusión, algo más rectangular: si uso bien la TV, aprendo.</p>
+
+</div>
+<h2 class="section-head">Anexo: fórmulas y datos</h2>
+<div class="body-text">
+
+<p>En todas las fórmulas, k es el número de la vuelta de la espiral, con k = 0 para el círculo central.</p>
+<h3 class="sub-head">Primeras vueltas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>Cierre 3k² + 3k + 1</th>
+<th>Salto 3k² + 3k + 2</th>
+<th>Salto + 1</th>
+<th>Mitad del salto</th>
+<th>Segundo salto 3k² + 4k + 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>7</strong></td>
+<td>8</td>
+<td>9</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>19</strong></td>
+<td>20</td>
+<td>21</td>
+<td>10</td>
+<td>22</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>37</strong></td>
+<td>38</td>
+<td>39</td>
+<td><strong>19</strong></td>
+<td><strong>41</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>61</strong></td>
+<td>62</td>
+<td>63</td>
+<td><strong>31</strong></td>
+<td>66</td>
+</tr>
+<tr>
+<td>5</td>
+<td>91 = 7·13</td>
+<td>92</td>
+<td>93</td>
+<td>46</td>
+<td><strong>97</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>127</strong></td>
+<td>128</td>
+<td>129</td>
+<td>64</td>
+<td>134</td>
+</tr>
+</tbody>
+</table></div>
+<p>En negrita van los primos.</p>
+<h3 class="sub-head">Bateman y Horn para el círculo de cierre y la mitad del salto</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vueltas k</th>
+<th>Cierres primos</th>
+<th>Predicción</th>
+<th>Mitades primas</th>
+<th>Predicción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>81</td>
+<td>36</td>
+<td>37,0</td>
+<td>19</td>
+<td>23,5</td>
+</tr>
+<tr>
+<td>1.000</td>
+<td>263</td>
+<td>270,4</td>
+<td>157</td>
+<td>162,9</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>1.965</td>
+<td>1.956,2</td>
+<td>1.156</td>
+<td>1.154,2</td>
+</tr>
+<tr>
+<td>100.000</td>
+<td>15.282</td>
+<td>15.361,7</td>
+<td>9.020</td>
+<td>8.972,9</td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>126.826</td>
+<td>126.656,0</td>
+<td>73.573</td>
+<td>73.533,9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="sub-head">Simetría en los mejores arreglos de Packomania</h3>
+<p>Porcentaje de arreglos con rotación de orden 2 o más, o con eje de espejo, ignorando los círculos sueltos.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clase de n</th>
+<th>n de 5 a 100</th>
+<th>n de 101 a 500</th>
+<th>n de 501 a 2600</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primo 6k + 1</td>
+<td>63,6 %</td>
+<td>20,6 %</td>
+<td>2,9 %</td>
+</tr>
+<tr>
+<td>Compuesto 6k + 1</td>
+<td>60,0 %</td>
+<td>39,4 %</td>
+<td>6,6 %</td>
+</tr>
+<tr>
+<td>Primo 6k − 1</td>
+<td>25,0 %</td>
+<td>13,9 %</td>
+<td>0,0 %</td>
+</tr>
+<tr>
+<td>Compuesto 6k − 1</td>
+<td>0,0 %</td>
+<td>12,9 %</td>
+<td>0,0 %</td>
+</tr>
+<tr>
+<td>Otros compuestos</td>
+<td>29,7 %</td>
+<td>10,5 %</td>
+<td>0,1 %</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<h2 class="section-head">Referencias</h2>
+<div class="footnotes">
+<h3>Datos y estado de los problemas</h3>
+<ul>
+<li>Specht, E. Packomania: <a href="https://packomania.com/cci/cci.html">The best known packings of equal circles in a circle</a>, actualizado al 30 de noviembre de 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Circle_packing_in_a_circle">Circle packing in a circle</a>: casos demostrados y conjeturados.</li>
+<li><a href="https://arxiv.org/pdf/2303.02650">Geometric Batch Optimization for the Packing Equal Circles in a Circle Problem on Large Scale</a>: historia de las demostraciones de Kravitz, Graham, Pirl, Melissen y Fodor.</li>
+<li><a href="https://teorth.github.io/optimizationproblems/constants/64a.html">Gauss circle problem exponent</a>: estado actual del problema del círculo de Gauss.</li>
+</ul>
+<h3>Antecedentes encontrados</h3>
+<ul>
+<li><a href="https://www.physicsforums.com/threads/circles-and-prime-numbers.204150/page-2">Circles and prime numbers</a>, Physics Forums.</li>
+<li>Rangel-Mondragón, J. 2011. <a href="https://demonstrations.wolfram.com/ProblemsOnCirclesVIIIASpiralOfCircles/">Problems on Circles VIII: A Spiral of Circles</a>. Wolfram Demonstrations Project.</li>
+<li><a href="https://web.mae.ufl.edu/uhk/PRIME-VIA-HEX.pdf">The Hexagonal Integer Spiral and its Connection to Prime Numbers</a>, Universidad de Florida.</li>
+</ul>
+<h3>Método</h3>
+<ul>
+<li>Los cálculos de simetría, la simulación de la espiral hasta n = 20.000 y los conteos de Bateman y Horn hasta un millón de vueltas se hicieron con código en Python, en conversación con Claude como par de verificación.</li>
+</ul>
+</div>
+
+</div><!-- /article-wrapper -->
+
+<div class="colophon">
+  <hr class="colophon-rule">
+  <p class="colophon-brand">GH HCAI Lab — Valdivia, Región de Los Ríos, Chile</p>
+  <p>Serie de columnas de opinión y ensayos. Serie completa en <span class="mono">jookruger.github.io/columns</span>.</p>
+  <div class="meta-dl">
+    <div class="m-item"><span class="m-k">Autor</span><span class="m-v">Jorge Oyarce Kruger</span></div>
+    <div class="m-item"><span class="m-k">Fecha</span><span class="m-v">3 de diciembre de 2026</span></div>
+    <div class="m-item"><span class="m-k">Lugar</span><span class="m-v">Valdivia, Región de Los Ríos</span></div>
+    <div class="m-item"><span class="m-k">Tipo</span><span class="m-v">Ensayo · GH HCAI Lab</span></div>
+  </div>
+</div>
+
+<nav class="more-columns" aria-label="Más columnas de la serie">
+  <div class="mc-head">
+    <span class="mc-label">Seguir leyendo</span>
+    <div class="mc-controls">
+      <button class="mc-btn" type="button" data-dir="-1" aria-label="Columnas anteriores">&#8249;</button>
+      <button class="mc-btn" type="button" data-dir="1" aria-label="Más columnas">&#8250;</button>
+    </div>
+  </div>
+  <div class="mc-track" id="mcTrack">
+    <a class="mc-card is-current" href="circulo-contiene-primos.html" aria-current="page">
+      <span class="mc-tag">Matemática · Primos</span>
+      <span class="mc-title">El círculo que contiene a los primos</span>
+      <span class="mc-deck">Círculos, espirales y π hasta el borde de lo demostrable.</span>
+    </a>
+    <a class="mc-card" href="reiniciar-es-volver-a-decidir.html">
+      <span class="mc-tag">Algoritmo · Democracia</span>
+      <span class="mc-title">Reiniciar es volver a decidir</span>
+      <span class="mc-deck">El corpus sedimentado y el algoritmo como polinomio en manos de quien mira.</span>
+    </a>
+    <a class="mc-card" href="magnifica-humanitas.html">
+      <span class="mc-tag">León XIV · IA · Dignidad</span>
+      <span class="mc-title">Magnifica Humanitas</span>
+      <span class="mc-deck">La primera encíclica de León XIV frente a la IA, el poder y la verdad.</span>
+    </a>
+    <a class="mc-card" href="evangelion-destete.html">
+      <span class="mc-tag">Anime · Jung</span>
+      <span class="mc-title">Evangelion: el destete de un otaku</span>
+      <span class="mc-deck">Tres intentos de individuación y un padre de posguerra.</span>
+    </a>
+    <a class="mc-card" href="revueltas-y-revoluciones.html">
+      <span class="mc-tag">Historia · Política</span>
+      <span class="mc-title">Revueltas y revoluciones</span>
+      <span class="mc-deck">El estallido de octubre leído por capítulos.</span>
+    </a>
+    <a class="mc-card" href="pisa-2025-coartada.html">
+      <span class="mc-tag">Educación · Datos</span>
+      <span class="mc-title">La coartada del profesor y el algoritmo</span>
+      <span class="mc-deck">Análisis PISA 2025 con regresión OLS y umbrales recalibrados.</span>
+    </a>
+    <a class="mc-card" href="ninos-en-moto.html">
+      <span class="mc-tag">Educación · Pedagogía</span>
+      <span class="mc-title">Niños en moto, profesores de a pie</span>
+      <span class="mc-deck">Freire, propiocognosis y el umbral de cambio civilizatorio.</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var track = document.getElementById('mcTrack');
+  if (!track) return;
+  document.querySelectorAll('.mc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: parseInt(b.getAttribute('data-dir'), 10) * 264, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
