@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Bronces: la catástrofe que dimensionamos con miopía — GH HCAI Lab</title>
+<meta name="fecha" content="2026-12-20">
+<meta name="etiqueta" content="Minería · Agua · Fiscalización">
+<meta name="description" content="Serie en cuatro entregas sobre la contaminación del Mapocho por Los Bronces: 110 años de faena, una operación sin margen, un patrón de reincidencia y lo que el Estado no mide.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #000000;
+  --ink-muted: #3f3a4d;
+  --ink-faint: #6b6478;
+  --paper: #DCDBC9;
+  --paper-warm: #C9D6D2;
+  --rule: #BFC9C6;
+  --accent: #563F67;
+  --signal: #1F6B6E;
+  --signal-glow: #7FD1C9;
+  --column-width: 680px;
+}
+html { background: var(--paper); }
+body { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); background: var(--paper); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+a:hover { border-color: var(--signal); color: var(--signal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.masthead { background: var(--accent); border-bottom: 4px double var(--signal-glow); padding: 2rem 3rem 1.5rem; text-align: center; }
+.masthead-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--signal-glow); margin-bottom: 0.5rem; }
+.masthead-pub { font-family: 'Playfair Display', serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper); }
+
+.article-wrapper { max-width: var(--column-width); margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back { display: inline-block; font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--ink-faint); padding-bottom: 2px; margin-bottom: 1.5rem; }
+.section-tag { font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--signal); border-bottom: 1px solid var(--signal); display: inline-block; padding-bottom: 2px; margin-bottom: 1.5rem; }
+h1.headline { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.1; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.02em; }
+h1.headline em { font-style: italic; color: var(--accent); }
+.deck { font-size: 1.05rem; font-weight: 300; line-height: 1.6; color: var(--ink-muted); border-left: 3px solid var(--signal); padding-left: 1rem; margin-bottom: 2rem; font-style: italic; }
+.byline { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.body-text { font-size: 1.05rem; line-height: 1.82; color: var(--ink); font-weight: 300; }
+.body-text p { margin-bottom: 1.4em; }
+.body-text em { color: var(--accent); }
+.body-text strong { font-weight: 600; color: var(--accent); }
+.body-text ul { margin: 0 0 1.6em 1.2rem; }
+.body-text li { margin-bottom: 0.9em; }
+.body-text.first > p:first-child::first-letter { font-family: 'Playfair Display', serif; font-size: 4.2em; font-weight: 900; float: left; line-height: 0.8; margin: 0.05em 0.08em 0 0; color: var(--accent); text-shadow: 3px 3px 0 var(--signal-glow); }
+h2.section-head { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+h2.section-head::before { content: '§ '; color: var(--signal); font-style: italic; }
+
+.pull-quote { margin: 2.5rem 0; padding: 1.5rem 2rem; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); text-align: center; background: var(--paper-warm); }
+.pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; font-style: italic; line-height: 1.4; color: var(--accent); margin: 0; }
+
+.formula { margin: 1.8rem 0 2rem; padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 4px solid var(--signal); overflow-x: auto; }
+.formula p { margin: 0; }
+.formula .f-main { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.7; }
+.formula var { font-style: italic; color: var(--accent); font-weight: 700; }
+.formula .f-cond { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.4rem; font-style: italic; }
+
+.footnotes { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; color: var(--ink-muted); font-weight: 300; }
+.footnotes h3 { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin: 1.4rem 0 0.6rem; }
+.footnotes ul { padding-left: 1.1rem; }
+.footnotes li { margin-bottom: 0.5em; }
+
+.colophon { max-width: var(--column-width); margin: 0 auto; padding: 2rem 2rem 3rem; }
+.colophon-rule { border: 0; border-top: 3px double var(--rule); margin-bottom: 1.5rem; }
+.colophon-brand { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+.colophon p { font-size: 0.85rem; line-height: 1.65; color: var(--ink-muted); font-weight: 300; }
+.colophon .mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+.meta-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.meta-dl .m-k { display: block; font-family: 'Playfair Display', serif; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.25rem; }
+.meta-dl .m-v { font-size: 0.85rem; color: var(--ink); }
+
+.more-columns { max-width: var(--column-width); margin: 3.5rem auto 0; padding: 2rem 2rem 0; border-top: 3px double var(--rule); }
+.mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.mc-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); }
+.mc-controls { display: flex; gap: 0.5rem; }
+.mc-btn { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1; width: 2.1rem; height: 2.1rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--accent); cursor: pointer; }
+.mc-btn:hover { background: var(--accent); color: var(--signal-glow); border-color: var(--accent); }
+.mc-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; }
+.mc-card { scroll-snap-align: start; flex: 0 0 240px; display: flex; flex-direction: column; padding: 1.15rem 1.25rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--ink); transition: transform .18s, border-color .18s; }
+.mc-card:hover { border-color: var(--signal); transform: translateY(-3px); color: var(--ink); }
+.mc-tag { font-family: 'Playfair Display', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+.mc-title { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+.mc-deck { font-size: 0.82rem; font-weight: 300; line-height: 1.45; color: var(--ink-muted); flex-grow: 1; }
+.mc-card.is-current { border-color: var(--signal-glow); background: var(--accent); cursor: default; }
+.mc-card.is-current:hover { transform: none; }
+.mc-card.is-current .mc-tag { color: var(--signal-glow); }
+.mc-card.is-current .mc-title, .mc-card.is-current .mc-deck { color: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) { .mc-track { scroll-behavior: auto; } .mc-card { transition: none; } }
+@media (max-width: 600px) {
+  .article-wrapper { padding: 2rem 1.25rem 4rem; }
+  .masthead { padding: 1.5rem 1.25rem 1.2rem; }
+  h1.headline { font-size: 1.85rem; }
+  .pull-quote p { font-size: 1.1rem; }
+  .more-columns { padding: 2rem 1.25rem 0; }
+  .colophon { padding: 2rem 1.25rem 3rem; }
+  .mc-card { flex-basis: 82%; }
+  .byline { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
+
+.entrega { margin: 3.5rem 0 1.5rem; padding-top: 1.5rem; border-top: 3px double var(--rule); }
+.entrega-kicker { font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.4rem; }
+.entrega-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 900; line-height: 1.15; color: var(--accent); }
+.entrega-recap { font-style: italic; color: var(--ink-muted); font-weight: 300; font-size: 1rem; line-height: 1.7; margin: 1rem 0 0; }
+figure.fig { margin: 1.8rem 0 2rem; }
+figure.fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figure.fig figcaption { font-size: 0.82rem; line-height: 1.5; color: var(--ink-faint); font-style: italic; margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="masthead-label">Minería · Agua · Fiscalización · Serie en cuatro entregas</p>
+  <p class="masthead-pub">GH HCAI Lab · Columna</p>
+</div>
+
+<div class="article-wrapper">
+
+  <a class="back" href="index.html">← Volver a Columnas</a>
+  <br>
+  <span class="section-tag">Columna · Los Bronces · Mapocho</span>
+
+  <h1 class="headline">Los Bronces: la catástrofe que dimensionamos con <em>miopía</em></h1>
+
+  <p class="deck">¿Quién tiene la culpa? Cuatro fragmentos para reconocer una historia que desde Valdivia vivimos como presente.</p>
+
+  <div class="byline">
+    <span>Jorge Oyarce Kruger</span>
+    <span>Valdivia · 20 de diciembre de 2026</span>
+  </div>
+<div class="entrega"><p class="entrega-kicker">Entrega 1 de 4</p><h2 class="entrega-title">110 años de vida y la era de los calipsos</h2>
+</div>
+<figure class="fig"><img src="imgs/los-bronces-1.jpg" alt="Ilustración en blanco y negro de una antigua faena minera con carros y rieles" loading="lazy"><figcaption>Ilustración generada con IA. Recreación ficticia de una faena minera de comienzos del siglo XX; no es una fotografía de archivo.</figcaption></figure>
+<h2 class="section-head">Un río color calipso</h2>
+<div class="body-text first">
+<p>El sábado 19 de diciembre, a las diez de la mañana, el Mapocho cargaba 27,52 miligramos de manganeso por litro, según informó el gobernador Claudio Orrego. Eso ocurrió casi un mes después del primer derrame, en medio de una emergencia que la comunidad conocía desde hacía semanas. Era el cuarto vertimiento desde la faena Los Bronces de Anglo American. Recién ese día se acudió al Tribunal Ambiental, que autorizó a la Superintendencia del Medio Ambiente a paralizar la faena por diez días.</p>
+<p>La pregunta que se repite en el Senado, en los municipios y en las sobremesas es quién tiene la culpa. Mi respuesta es la empresa, y no por intuición. Lo dicen sus propios permisos, las inspecciones del Estado y casi una década de advertencias que no atendió.</p>
+<p>Pero esa respuesta no deja tranquilo a nadie más. El Estado aprobó, fiscalizó tarde y todavía no mide lo que más debería preocuparnos. Tampoco es la respuesta políticamente funcional para los de turno, a quienes una conveniencia “extraña” conmina a culpar al “técnico que no hace su pega porque es un apitutado político” o al “gobierno anterior”. Esta serie de cuatro entregas intenta separar una culpa de la otra: una de carácter punible, y la otra funcional al Estado y a su insuficiente estructura, justo la que este gobierno propone debilitar aún más.</p>
+</div>
+<h2 class="section-head">Una faena con más de un siglo de historia</h2>
+<div class="body-text">
+<p>Los Bronces no es un proyecto nuevo que falló en su estreno. Es una operación de más de un siglo en los nacimientos del Mapocho: empezó a producir en 1916 como Compañía Minera Disputada Las Condes, y Anglo American la compró en 2002. Su propia gerencia reconoce tener 46 años de registros meteorológicos de la faena. El permiso que hoy la rige es la Resolución de Calificación Ambiental N°3159 de 2007, “Proyecto Desarrollo Los Bronces”, aprobada por la Dirección Ejecutiva de la Comisión Nacional del Medio Ambiente, la hoy extinta CONAMA.</p>
+<p>La ampliación de 2023, Los Bronces Integrado, suele aparecer como el pecado original. No lo es, aunque pesa. Fue rechazada en la evaluación regional y luego aprobada por unanimidad en el Comité de Ministros, pese a que organismos técnicos advirtieron deficiencias en la evaluación de glaciares. Ahí está la primera cuota del Estado.</p>
+<p>Pero el problema de manejo de aguas es anterior a esa firma. Lo que falló en noviembre no fue una obra recién aprobada: fue un sistema cuyas fallas la empresa conocía hace más de una década, y por las que el Estado ya la había sancionado. La historia larga de Los Bronces no la absuelve: la agrava.</p>
+<p>El calipso tampoco es nuevo. Entre abril y mayo de 2025, un vecino de Lo Barnechea vio el Mapocho turquesa y lo denunció. En junio, la Dirección General de Aguas tomó muestras: encontró cobre, manganeso, arsénico, hierro, aluminio y sulfato sobre la norma, anotó un color inusualmente calipso y señaló el tranque de relaves Pérez Caldera de Los Bronces como la única actividad minera en la zona. El caso se cerró sin responsables y los antecedentes pasaron a la SMA, que no abrió procedimiento. Año y medio después, el río volvió a teñirse. Así empezó la era de los calipsos.</p>
+</div>
+<div class="entrega"><p class="entrega-kicker">Entrega 2 de 4</p><h2 class="entrega-title">Operar sin margen</h2>
+<p class="entrega-recap">En la entrega anterior vimos que Los Bronces no es una faena nueva: produce desde 1916 en los nacimientos del Mapocho y arrastra fallas por las que el Estado ya la había sancionado. Ahora toca lo que pasó dentro de la mina entre noviembre y diciembre.</p>
+</div>
+<figure class="fig"><img src="imgs/los-bronces-2.jpg" alt="Ilustración de piscinas color calipso al borde del rebalse en la alta cordillera nevada" loading="lazy"><figcaption>Ilustración generada con IA. Recreación de las piscinas de Los Bronces al 97% de su capacidad durante el deshielo, según informó la propia empresa el 3 de diciembre de 2026. No es una fotografía de la faena.</figcaption></figure>
+<h2 class="section-head">Llegó diciembre y no había margen de error</h2>
+<div class="body-text">
+<p>El 30 de noviembre, Sernageomin inspeccionó la faena y encontró las piscinas N.º 2 y N.º 3 al 90,5% y al 94,4% de su capacidad. En operación normal, la primera debía estar a la mitad y la segunda vacía. Con esos niveles normales, ambas daban 43 horas de autonomía ante una emergencia, y la empresa seguía operando. El 3 de diciembre, según informó la propia empresa, el llenado ya llegaba al 97%. A esas alturas el problema no era solo un potencial error, sino la operación misma.</p>
+<p>Con un 3% de margen, ¿por qué nada se detenía? Una memoria de título de Ingeniería Civil de Minas de la Universidad de Chile, de 2020 y construida con datos de la propia faena, da una pista. Calculó que cada día de detención de los equipos de un solo proyecto de Los Bronces costaba más de 23 mil dólares, y concluyó que era de vital importancia evitar cualquier retraso que afectara el presupuesto. Cuando el costo de parar se mide en dólares y el de seguir se paga en el Mapocho, la decisión se vuelve previsible.</p>
+<p>En otras palabras, el colchón de seguridad estaba gastado antes de que algo fallara. Y algo falló: una falla en las bombas de refino hizo rebalsar solución de lixiviación cargada de cobre hacia el estero San Francisco, unos 5.600 metros cúbicos en cerca de dos horas. No es un residuo cualquiera: es el líquido que resulta de lixiviar el lastre acumulado en los depósitos San Francisco y Donoso, y que se recoge al pie de ellos para extraerle el cobre. Aun así, nuevamente la faena siguió en marcha.</p>
+<p>Un rebalse no es un detalle técnico. Es agua fuera de control, que erosiona, y en una obra de contención puede abrir una brecha y vaciarla de golpe, con consecuencias para las personas y sus propiedades aguas abajo. Para evitar eso existen los aliviaderos: dejan salir el agua por un camino controlado antes de que llegue a lo peor.</p>
+<p>La empresa ha dicho que detener ciertos sistemas habría sido peor. Puede ser cierto, pero no sabemos qué tan cerca estuvo ese “peor”, porque nadie ha publicado qué margen tenían sus obras esos días y eso permanece aun en las sombras, la continuidad de la operación por días y con los sistemas de contención al límite, per se, es un riesgo real no relativo. Lo que sí sabemos es que el 2 de diciembre, con una orden de la SMA de detener las descargas, la empresa vertió más agua para reparar en seco el clarificador de su planta de neutralización.</p>
+<p>Por eso el argumento del mal menor no la exculpa. Anglo American no evitó una catástrofe: la provocó a medias y nos sigue cobrando la otra parte en el Mapocho. Su obligación era no llegar nunca a tener que escoger.</p>
+</div>
+<h2 class="section-head">El deshielo estaba en el permiso</h2>
+<div class="body-text">
+<p>Ante el Senado, el gerente general de Los Bronces atribuyó las descargas a un evento climático sin precedente en los 46 años de registros de la faena. Es una defensa cómoda, pero tiene un problema: su propio permiso lo desmiente.</p>
+<p>La RCA de 2007 exige medidas preventivas para deshielos significativos en años excepcionalmente húmedos. El escenario no era imprevisto: estaba escrito. Por eso el primer cargo de la SMA, calificado como grave, es justamente no haber implementado a tiempo esas medidas.</p>
+<p>Y no solo estaba escrito en el permiso. En octubre, tras el aluvión que golpeó Las Condes, Senapred declaró alerta roja por remoción en masa para Lo Barnechea y otras nueve comunas cordilleranas. El 9 de noviembre, dos semanas antes del primer derrame, declaró alerta amarilla para las mismas comunas. El 10 de diciembre la volvió a declarar, un día antes de un nuevo derrame. Hasta los meteorólogos de la tele anunciaban lluvias de cinco a diez veces lo normal. ¿Los científicos de la propia empresa no lo vieron?</p>
+<p>Seguir operando con las piscinas al límite bajo esas alertas es ignorarlas. O, en el mejor de los casos, no prepararse para ellas, que en la práctica es lo mismo. Como si fueran exageraciones de wokes, hippies o ambientalistas extremos.</p>
+<p>Quien opera hace décadas en la cordillera y tiene casi medio siglo de datos no puede presentar la nieve como una sorpresa. El clima extremo no es la causa del desastre. Es la prueba de que la empresa no estaba preparada para responder.</p>
+</div>
+<div class="entrega"><p class="entrega-kicker">Entrega 3 de 4</p><h2 class="entrega-title">Un patrón, no un accidente</h2>
+<p class="entrega-recap">En la entrega anterior vimos que la empresa siguió operando con apenas un 3% de margen, pese a lo que le exigía su propio permiso y a las alertas de Senapred. Ahora, por qué esto no es un hecho aislado y qué dicen las cifras.</p>
+</div>
+<figure class="fig"><img src="imgs/los-bronces-3.jpg" alt="Ilustración del Mapocho en los años 50, 80, 90 y en 2026, calipso en el último panel" loading="lazy"><figcaption>Ilustración generada con IA. El Mapocho en cuatro épocas. El color calipso solo está documentado en 2025 y 2026; lo que pasó antes no lo sabemos, porque nadie lo estaba mirando.</figcaption></figure>
+<h2 class="section-head">Un reincidente con compromisos pendientes</h2>
+<div class="body-text">
+<p>Nada de esto es nuevo para el Estado. En enero de 2019, la SMA fiscalizó de oficio un derrame de aguas de recirculación de Los Bronces hacia el río Colina. En diciembre de 2024 abrió otro procedimiento, con cuatro cargos por incumplimientos constatados entre 2019 y 2024, entre ellos el control de aguas contactadas. Para entonces ya habían pasado más de diez años desde que la misma superintendencia sancionó a Los Bronces por ese mismo problema.</p>
+<p>Las señales también estaban dentro de la faena. La memoria de la Universidad de Chile describe que en 2019 había más de 2,5 kilómetros de tuberías en la fase Donoso 2 con desperfectos en varios puntos, que impedían el flujo adecuado del sistema de manejo de aguas del sector. Ese mismo año, un banco de la mina falló y la caída de rocas alcanzó un minibús de traslado de personal. Entre las causas, la tesis anota una evaluación geomecánica deficiente y que nadie verificó si se aplicaba la recomendación técnica emitida.</p>
+<p>Y en sus conclusiones advierte algo que hoy resuena con fuerza: la información ingresada a los sistemas de la empresa “no es del todo verídica”. Información tardía, incompleta o poco veraz no es un accidente de esta emergencia. Es un patrón.</p>
+<p>Ese caso de 2024 terminó sin multa, con un Programa de Cumplimiento: la empresa se comprometió a corregir. Menos de dos años después, las piscinas rebalsan. Por eso hoy no puede presentar otro programa, y por eso la palabra justa no es “sancionada”, sino reincidente con compromisos pendientes.</p>
+<p>El 17 de diciembre la SMA formuló tres cargos. Uno grave, por no cumplir las medidas preventivas. Uno leve, por no tener activa la transmisión en línea del monitoreo del tranque Pérez Caldera, compromiso de su propio plan de emergencia. Y uno gravísimo, por informar fuera de plazo y de forma incompleta la contingencia, que la SMA considera un impedimento deliberado de la fiscalización.</p>
+<p>Ese último cargo es el más revelador. En la serie Chernobyl, Legasóv pregunta cuál es el costo de las mentiras. En el Mapocho ya tenemos una cifra: seis plantas de agua potable detenidas, un río no apto para riego y una investigación penal abierta. Dos días después de los cargos vino el cuarto vertimiento, y con él, la paralización.</p>
+</div>
+<h2 class="section-head">Las cifras, con vara internacional</h2>
+<div class="body-text">
+<p>Un estudio encargado por el Gobierno de Santiago, con muestras del 4 de diciembre, midió 18,772 mg/L de manganeso en El Arrayán, Lo Barnechea. La norma chilena de riego, la NCh 1333, fija un máximo de 0,2 mg/L: casi 94 veces menos. Los 27,52 mg/L que informó Orrego el 19 de diciembre equivalen a unas 138 veces esa norma, aunque todavía sin punto de muestreo público.</p>
+<p>Con la vara de otros países el contraste se agranda:</p>
+<ul>
+<li>La OMS fija 0,08 mg/L como valor guía para proteger el desarrollo neurológico de los lactantes alimentados con mamadera. El Mapocho llegó a superarlo unas 235 veces.</li>
+<li>Canadá fija 0,12 mg/L como máximo aceptable en agua potable; Australia, 0,1 mg/L por salud; la Unión Europea y Estados Unidos, 0,05 mg/L como parámetro indicador.</li>
+<li>Para la vida acuática, Canadá fija un umbral de exposición aguda de 3,6 mg/L de manganeso disuelto. Incluso ese límite, que marca daño en el corto plazo, quedó superado varias veces.</li>
+</ul>
+<p>Hay que leer bien estas cifras. Las guías de agua potable se aplican al agua de la llave, no al río, y el valor de la OMS incluye un amplio margen de seguridad: superarlo no significa daño seguro, significa que ya no hay garantía de protección frente a efectos neurológicos. Si no hubo daño en la población fue porque Aguas Andinas cerró las compuertas, no gracias a Anglo American.</p>
+</div>
+<div class="entrega"><p class="entrega-kicker">Entrega 4 de 4</p><h2 class="entrega-title">Lo que el Estado no mide</h2>
+<p class="entrega-recap">En las entregas anteriores vimos la responsabilidad directa de la empresa, su historial de reincidencia y la magnitud de las cifras. Este cierre trata lo que todavía nadie está midiendo y la parte de la culpa que le toca al Estado.</p>
+</div>
+<figure class="fig"><img src="imgs/los-bronces-4.jpg" alt="Caricatura de máquinas extrayendo áridos en el Maipo que levantan polvo calipso junto a un letrero Áridos del Maipo ahora en calipso" loading="lazy"><figcaption>Caricatura generada con IA. El agua se limpia en semanas; los sedimentos se quedan, se secan y se vuelven polvo.</figcaption></figure>
+<h2 class="section-head">Lo que aún no estamos sopesando</h2>
+<div class="body-text">
+<p>El daño visible en el agua es solo la parte que estamos midiendo. Hay al menos cuatro vías de exposición que aún no estamos sopesando del todo.</p>
+<p>La primera es el riego por surco, que acumula metales en el suelo para que las raíces los sigan absorbiendo. Hay especialistas que advierten que una hortaliza regada con agua del Mapocho podría absorber altas concentraciones incluso seis meses después del episodio. La segunda es la aspersión, que moja directamente la hoja de lechugas y acelgas que se comen crudas; la FAO advierte que la absorción por la hoja acelera la acumulación de iones tóxicos.</p>
+<p>La tercera es el contacto con canales y riberas en pleno verano, cuando el agua invita al baño. El manganeso casi no atraviesa la piel, pero lo vertido incluyó solución ácida y otros metales, y la Seremi de Salud pidió evitar todo contacto. La cuarta es la menos mirada: los sedimentos que quedan en el lecho, en los canales y en los suelos. Pueden volver al agua con cada crecida durante meses, o secarse y volverse polvo, y la inhalación es la vía por la que el manganeso llega más directo al cerebro.</p>
+<p>El agua se limpia en semanas. El suelo y los sedimentos guardan la memoria del derrame por mucho más tiempo. Hasta hoy, nadie ha publicado mediciones de suelos, hortalizas ni sedimentos secos.</p>
+</div>
+<h2 class="section-head">Dos culpas que no se cancelan</h2>
+<div class="body-text">
+<p>La culpa directa es de Anglo American. Operó con sus piscinas de emergencia casi llenas, no cumplió medidas que su permiso exigía para años húmedos, vertió contra una orden expresa y reportó tarde. Ningún deshielo histórico explica eso.</p>
+<p>La culpa del Estado es de otro orden, pero existe. Aprobó una ampliación pese a las advertencias técnicas, aceptó un programa de cumplimiento a un reincidente y fiscalizó cuando el río ya tenía otro color. Y hoy todavía no mide suelos, hortalizas ni sedimentos.</p>
+<p>Una culpa no cancela la otra. La empresa debe pagar, reparar y demostrar que puede operar sin usar el Mapocho como aliviadero. El Estado debe medir lo que falta y publicarlo. Esa omisión ya no es solo de la empresa: es del Estado que fiscaliza.</p>
+</div>
+
+<div class="footnotes">
+<h3>Fuentes</h3>
+<ul>
+<li><p>Muñoz Torres, Katherine. Aplicación del modelo de operación corporativo en trabajos Pioneros Donoso 2, operación Los Bronces, Anglo American Chile. Memoria de título, Universidad de Chile, 2020</p></li>
+<li><p><a href="https://eldesconcierto.cl/medio-ambiente/contaminacion-del-mapocho-metales-2025-quedo-investigar-informe-dga-apuntaba-los-bronces-n5464777" target="_blank" rel="noopener">Informe de la DGA de 2025 sobre el Mapocho calipso, según El Desconcierto</a></p></li>
+<li><p><a href="https://snifa.sma.gob.cl/General/Descargar/1104200962" target="_blank" rel="noopener">SMA, informe de fiscalización del derrame al río Colina, 2019</a></p></li>
+<li><p><a href="https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/chemical-fact-sheets-2022/manganese-fact-sheet-2022.pdf" target="_blank" rel="noopener">Organización Mundial de la Salud, ficha química del manganeso, 2022</a></p></li>
+<li><p><a href="https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidelines-canadian-drinking-water-quality-guideline-technical-document-manganese/guidance-document.html" target="_blank" rel="noopener">Health Canada, guía técnica de manganeso en agua potable, 2019</a></p></li>
+<li><p><a href="https://guidelines.nhmrc.gov.au/australian-drinking-water-guidelines/part-5/physical-chemical-characteristics/manganese" target="_blank" rel="noopener">NHMRC, Australian Drinking Water Guidelines: manganeso</a></p></li>
+<li><p><a href="https://ccme.ca/en/res/manganese-en-canadian-water-quality-guidelines-for-the-protection-of-aquatic-life.pdf" target="_blank" rel="noopener">CCME, guía canadiense de manganeso para la vida acuática</a></p></li>
+<li><p><a href="https://www.fao.org/3/t0234e/t0234e05.htm" target="_blank" rel="noopener">FAO, Water Quality for Agriculture, capítulo de toxicidad</a></p></li>
+<li><p><a href="https://www.atsdr.cdc.gov/ToxProfiles/tp151-c2.pdf" target="_blank" rel="noopener">ATSDR, perfil toxicológico del manganeso</a></p></li>
+<li><p><a href="https://www.mch.cl/sma-formula-cargos-contra-anglo-american/" target="_blank" rel="noopener">Formulación de cargos de la SMA, 17 de diciembre de 2026, según MCH</a></p></li>
+<li><p><a href="https://eldesconcierto.cl/reportajes/los-bronces-tenia-sus-estanques-sobrepasados-y-espacio-emergencias-lo-que-detecto-sernageomin-derrame-n5464858" target="_blank" rel="noopener">Inspección de Sernageomin del 30 de noviembre, según El Desconcierto</a></p></li>
+<li><p><a href="https://www.cnnchile.com/pais/estudio-encargado-por-el-gore-de-santiago-detecta-manganeso-en-el-mapocho-hasta-94-veces-sobre-el-limite-para-riego/" target="_blank" rel="noopener">Estudio del Gobierno de Santiago, según CNN Chile</a></p></li>
+<li><p><a href="https://www.t13.cl/noticia/nacional/gobernador-orrego-advierte-concentracion-manganeso-mapocho-esta-2700-sobre-norm-19-12-2026" target="_blank" rel="noopener">Declaración de Orrego y paralización del 19 de diciembre, según T13</a></p></li>
+</ul>
+</div>
+
+</div><!-- /article-wrapper -->
+
+<div class="colophon">
+  <hr class="colophon-rule">
+  <p class="colophon-brand">GH HCAI Lab — Valdivia, Región de Los Ríos, Chile</p>
+  <p>Serie de columnas de opinión y ensayos. Serie completa en <span class="mono">jookruger.github.io/columns</span>.</p>
+  <div class="meta-dl">
+    <div class="m-item"><span class="m-k">Autor</span><span class="m-v">Jorge Oyarce Kruger</span></div>
+    <div class="m-item"><span class="m-k">Fecha</span><span class="m-v">20 de diciembre de 2026</span></div>
+    <div class="m-item"><span class="m-k">Lugar</span><span class="m-v">Valdivia, Región de Los Ríos</span></div>
+    <div class="m-item"><span class="m-k">Tipo</span><span class="m-v">Columna en cuatro entregas · GH HCAI Lab</span></div>
+  </div>
+</div>
+
+<nav class="more-columns" aria-label="Más columnas de la serie">
+  <div class="mc-head">
+    <span class="mc-label">Seguir leyendo</span>
+    <div class="mc-controls">
+      <button class="mc-btn" type="button" data-dir="-1" aria-label="Columnas anteriores">&#8249;</button>
+      <button class="mc-btn" type="button" data-dir="1" aria-label="Más columnas">&#8250;</button>
+    </div>
+  </div>
+  <div class="mc-track" id="mcTrack">
+    <a class="mc-card is-current" href="los-bronces-catastrofe-miopia.html" aria-current="page">
+      <span class="mc-tag">Minería · Agua</span>
+      <span class="mc-title">Los Bronces: la catástrofe que dimensionamos con miopía</span>
+      <span class="mc-deck">Cuatro fragmentos para identificar la culpa del Mapocho calipso.</span>
+    </a>
+    <a class="mc-card" href="reiniciar-es-volver-a-decidir.html">
+      <span class="mc-tag">Algoritmo · Democracia</span>
+      <span class="mc-title">Reiniciar es volver a decidir</span>
+      <span class="mc-deck">El corpus sedimentado y el algoritmo como polinomio en manos de quien mira.</span>
+    </a>
+    <a class="mc-card" href="magnifica-humanitas.html">
+      <span class="mc-tag">León XIV · IA · Dignidad</span>
+      <span class="mc-title">Magnifica Humanitas</span>
+      <span class="mc-deck">La primera encíclica de León XIV frente a la IA, el poder y la verdad.</span>
+    </a>
+    <a class="mc-card" href="evangelion-destete.html">
+      <span class="mc-tag">Anime · Jung</span>
+      <span class="mc-title">Evangelion: el destete de un otaku</span>
+      <span class="mc-deck">Tres intentos de individuación y un padre de posguerra.</span>
+    </a>
+    <a class="mc-card" href="revueltas-y-revoluciones.html">
+      <span class="mc-tag">Historia · Política</span>
+      <span class="mc-title">Revueltas y revoluciones</span>
+      <span class="mc-deck">El estallido de octubre leído por capítulos.</span>
+    </a>
+    <a class="mc-card" href="pisa-2025-coartada.html">
+      <span class="mc-tag">Educación · Datos</span>
+      <span class="mc-title">La coartada del profesor y el algoritmo</span>
+      <span class="mc-deck">Análisis PISA 2025 con regresión OLS y umbrales recalibrados.</span>
+    </a>
+    <a class="mc-card" href="ninos-en-moto.html">
+      <span class="mc-tag">Educación · Pedagogía</span>
+      <span class="mc-title">Niños en moto, profesores de a pie</span>
+      <span class="mc-deck">Freire, propiocognosis y el umbral de cambio civilizatorio.</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var track = document.getElementById('mcTrack');
+  if (!track) return;
+  document.querySelectorAll('.mc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: parseInt(b.getAttribute('data-dir'), 10) * 264, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
