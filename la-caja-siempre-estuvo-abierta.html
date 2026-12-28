@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La caja siempre estuvo abierta — GH HCAI Lab</title>
+<meta name="fecha" content="2026-12-28">
+<meta name="indice" content="ocultar">
+<meta name="robots" content="noindex">
+<meta name="etiqueta" content="Reportaje · Agua · Datos públicos">
+<meta name="description" content="El registro público de la DGA guarda un millón y medio de mediciones de agua. Casi una de cada cuatro muestras trae al menos un elemento sobre la norma. ¿Quién las estaba leyendo?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="La caja siempre estuvo abierta">
+<meta property="og:description" content="El registro público de la DGA guarda un millón y medio de mediciones de agua. Casi una de cada cuatro muestras trae al menos un elemento sobre la norma. ¿Quién las estaba leyendo?">
+<meta property="og:url" content="https://jookruger.github.io/columns/la-caja-siempre-estuvo-abierta.html">
+<meta property="og:image" content="https://jookruger.github.io/columns/imgs/caja-abierta-3.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #000000;
+  --ink-muted: #3f3a4d;
+  --ink-faint: #6b6478;
+  --paper: #DCDBC9;
+  --paper-warm: #C9D6D2;
+  --rule: #BFC9C6;
+  --accent: #563F67;
+  --signal: #1F6B6E;
+  --signal-glow: #7FD1C9;
+  --column-width: 680px;
+}
+html { background: var(--paper); }
+body { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); background: var(--paper); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+a:hover { border-color: var(--signal); color: var(--signal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.masthead { background: var(--accent); border-bottom: 4px double var(--signal-glow); padding: 2rem 3rem 1.5rem; text-align: center; }
+.masthead-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--signal-glow); margin-bottom: 0.5rem; }
+.masthead-pub { font-family: 'Playfair Display', serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper); }
+
+.article-wrapper { max-width: var(--column-width); margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back { display: inline-block; font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--ink-faint); padding-bottom: 2px; margin-bottom: 1.5rem; }
+.section-tag { font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--signal); border-bottom: 1px solid var(--signal); display: inline-block; padding-bottom: 2px; margin-bottom: 1.5rem; }
+h1.headline { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.1; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.02em; }
+h1.headline em { font-style: italic; color: var(--accent); }
+.deck { font-size: 1.05rem; font-weight: 300; line-height: 1.6; color: var(--ink-muted); border-left: 3px solid var(--signal); padding-left: 1rem; margin-bottom: 2rem; font-style: italic; }
+.byline { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.body-text { font-size: 1.05rem; line-height: 1.82; color: var(--ink); font-weight: 300; }
+.body-text p { margin-bottom: 1.4em; }
+.body-text em { color: var(--accent); }
+.body-text strong { font-weight: 600; color: var(--accent); }
+.body-text ul { margin: 0 0 1.6em 1.2rem; }
+.body-text li { margin-bottom: 0.9em; }
+.body-text.first > p:first-child::first-letter { font-family: 'Playfair Display', serif; font-size: 4.2em; font-weight: 900; float: left; line-height: 0.8; margin: 0.05em 0.08em 0 0; color: var(--accent); text-shadow: 3px 3px 0 var(--signal-glow); }
+h2.section-head { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+h2.section-head::before { content: '§ '; color: var(--signal); font-style: italic; }
+
+.pull-quote { margin: 2.5rem 0; padding: 1.5rem 2rem; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); text-align: center; background: var(--paper-warm); }
+.pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; font-style: italic; line-height: 1.4; color: var(--accent); margin: 0; }
+
+.formula { margin: 1.8rem 0 2rem; padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 4px solid var(--signal); overflow-x: auto; }
+.formula p { margin: 0; }
+.formula .f-main { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.7; }
+.formula var { font-style: italic; color: var(--accent); font-weight: 700; }
+.formula .f-cond { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.4rem; font-style: italic; }
+
+.footnotes { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; color: var(--ink-muted); font-weight: 300; }
+.footnotes h3 { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin: 1.4rem 0 0.6rem; }
+.footnotes ul { padding-left: 1.1rem; }
+.footnotes li { margin-bottom: 0.5em; }
+
+.colophon { max-width: var(--column-width); margin: 0 auto; padding: 2rem 2rem 3rem; }
+.colophon-rule { border: 0; border-top: 3px double var(--rule); margin-bottom: 1.5rem; }
+.colophon-brand { font-family: 'Playfair Display', serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+.colophon p { font-size: 0.85rem; line-height: 1.65; color: var(--ink-muted); font-weight: 300; }
+.colophon .mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+.meta-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.meta-dl .m-k { display: block; font-family: 'Playfair Display', serif; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.25rem; }
+.meta-dl .m-v { font-size: 0.85rem; color: var(--ink); }
+
+.more-columns { max-width: var(--column-width); margin: 3.5rem auto 0; padding: 2rem 2rem 0; border-top: 3px double var(--rule); }
+.mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.mc-label { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); }
+.mc-controls { display: flex; gap: 0.5rem; }
+.mc-btn { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1; width: 2.1rem; height: 2.1rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--accent); cursor: pointer; }
+.mc-btn:hover { background: var(--accent); color: var(--signal-glow); border-color: var(--accent); }
+.mc-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; }
+.mc-card { scroll-snap-align: start; flex: 0 0 240px; display: flex; flex-direction: column; padding: 1.15rem 1.25rem; border: 1px solid var(--rule); background: var(--paper-warm); color: var(--ink); transition: transform .18s, border-color .18s; }
+.mc-card:hover { border-color: var(--signal); transform: translateY(-3px); color: var(--ink); }
+.mc-tag { font-family: 'Playfair Display', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+.mc-title { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+.mc-deck { font-size: 0.82rem; font-weight: 300; line-height: 1.45; color: var(--ink-muted); flex-grow: 1; }
+.mc-card.is-current { border-color: var(--signal-glow); background: var(--accent); cursor: default; }
+.mc-card.is-current:hover { transform: none; }
+.mc-card.is-current .mc-tag { color: var(--signal-glow); }
+.mc-card.is-current .mc-title, .mc-card.is-current .mc-deck { color: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) { .mc-track { scroll-behavior: auto; } .mc-card { transition: none; } }
+@media (max-width: 600px) {
+  .article-wrapper { padding: 2rem 1.25rem 4rem; }
+  .masthead { padding: 1.5rem 1.25rem 1.2rem; }
+  h1.headline { font-size: 1.85rem; }
+  .pull-quote p { font-size: 1.1rem; }
+  .more-columns { padding: 2rem 1.25rem 0; }
+  .colophon { padding: 2rem 1.25rem 3rem; }
+  .mc-card { flex-basis: 82%; }
+  .byline { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
+
+.entrega { margin: 3.5rem 0 1.5rem; padding-top: 1.5rem; border-top: 3px double var(--rule); }
+.entrega-kicker { font-family: 'Playfair Display', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.4rem; }
+.entrega-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 900; line-height: 1.15; color: var(--accent); }
+.entrega-recap { font-style: italic; color: var(--ink-muted); font-weight: 300; font-size: 1rem; line-height: 1.7; margin: 1rem 0 0; }
+figure.fig { margin: 1.8rem 0 2rem; }
+figure.fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figure.fig figcaption { font-size: 0.82rem; line-height: 1.5; color: var(--ink-faint); font-style: italic; margin-top: 0.5rem; }
+
+.nota { font-size: 0.68em; line-height: 0; margin-left: 1px; }
+.nota a { border: 0; font-weight: 600; padding: 0 2px; }
+figure.dato a { border: 0; display: block; }
+figure.dato img { background: #fff; }
+.tabla { overflow-x: auto; margin: 1.6rem 0 2rem; }
+.tabla table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; min-width: 520px; }
+.tabla th { font-family: 'Playfair Display', serif; font-size: 0.85rem; text-align: left; color: var(--paper); background: var(--accent); padding: 0.6rem 0.75rem; }
+.tabla td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.footnotes ol { padding-left: 1.4rem; }
+.footnotes ol li { margin-bottom: 0.5em; overflow-wrap: anywhere; }
+.footnotes .vuelve { border: 0; }
+.dedicatoria { font-style: italic; font-size: 0.98rem; line-height: 1.6; color: var(--ink-muted); text-align: right; margin: 0 0 2rem auto; max-width: 26rem; }
+.firma { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-style: italic; font-size: 0.95rem; color: var(--ink-muted); }
+:target { scroll-margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="masthead-label">Reportaje · Agua · Datos públicos</p>
+  <p class="masthead-pub">GH HCAI Lab · Reportaje</p>
+</div>
+
+<div class="article-wrapper">
+
+  <a class="back" href="index.html">← Volver a Columnas</a>
+  <br>
+  <span class="section-tag">Reportaje · Agua · Chile</span>
+
+  <h1 class="headline">La caja siempre estuvo <em>abierta</em></h1>
+
+  <p class="deck">¿Qué se hizo? ¿Qué se ha hecho? ¿Qué pasa con el agua en nuestra patria?</p>
+
+  <p class="dedicatoria">A la memoria de mi amigo Pablo Perry Cavieres, ingeniero ambiental, de profunda sensibilidad por el medio ambiente.</p>
+
+  <div class="byline">
+    <span>Jorge Oyarce Kruger</span>
+    <span>Valdivia · 28 de diciembre de 2026</span>
+  </div>
+
+<h2 class="section-head">Una lechuga</h2>
+<div class="body-text first">
+<p>Todo partió por una lechuga y por la necesidad de culpar al “gobierno anterior”. La Moneda acababa de reprocharle a la administración pasada su falta de fiscalización, y parecía que la ministra de Salud, May Chomali, había encontrado la excusa perfecta, solo que llegaría un poco más allá.</p>
+<p>Desde María Pinto explotó algo mucho más grande, no sé si aún dimensionado: cobre, manganeso, arsénico y cuanta otra cosa no debiera estar en esa cantidad en el agua. Se levantó la medida, salvo en ese predio, y nadie entendía nada. El cobre seguía sobre la norma y el gobierno reabría el riego. La madrugada del 25 de diciembre, el mismo día en que se ordenó abrir las bocatomas, la de Las Mercedes marcó 0,29 miligramos por litro. El máximo es 0,2.<sup class="nota"><a href="#n1" id="r1">1</a></sup></p>
+<p>En una entrevista, la ministra deslizó la naturalización de la falta. Habló de “la historia que existía...”.</p>
+<p>Hay que reconocérselo: lo dijo en voz alta. Aunque no sé si midió sus palabras. Y su frase fue: “logramos rehacer la historia que existía, pero nunca se usó para tomar decisiones en general”. Dijo además que “históricamente hemos estado regando con agua con cobre muy por sobre lo que dice la norma de riego”.<sup class="nota"><a href="#n2" id="r2">2</a></sup></p>
+<p>Detonó una bomba, y esa bomba inspira este reportaje. Es una caja de Pandora, solo que la caja no la abrió ella. La caja siempre estuvo abierta. Lo siguiente es una invitación a mirar adentro.</p>
+</div>
+<h2 class="section-head">Históricamente sobre la norma</h2>
+<div class="body-text">
+<p>El presente reportaje recoge 1.549.568 mediciones de agua de 2.181 puntos del país, entre ríos, esteros, lagos, canales y pozos, tomadas entre 1959 y 2025. Salen de un registro que lleva la Dirección General de Aguas, la DGA, y que es público.<sup class="nota"><a href="#n3" id="r3">3</a></sup> El archivo pesa menos que un video del teléfono. Cualquiera puede bajarlo.</p>
+<p>Y lo obvio o lo miope era partir por el Mapocho. A la entrada de Santiago, el Estado midió el cobre 163 veces entre 1980 y 2025. En 143 superó el máximo para riego.<sup class="nota"><a href="#n4" id="r4">4</a></sup> Pasó en todos los años con datos y con todos los gobiernos. En verano, cuando más se riega, no cumplió nunca.</p>
+<figure class="fig dato"><a href="imgs/caja-abierta-1.png"><img src="imgs/caja-abierta-1.png" width="1900" height="1525" alt="Línea de tiempo del cobre en el Mapocho, estación Los Almendros, 1980 a 2025: 143 de 163 muestras sobre la norma de riego" loading="lazy"></a><figcaption>Cobre en el Mapocho, a la entrada de Santiago. 143 de 163 muestras pasaron el máximo para riego. Los dos triángulos de 2026 vienen de otra fuente y no entran en la cuenta. Toca la imagen para verla en grande.</figcaption></figure>
+
+<p>El Estado llevaba un registro. Registrar, en Chile, resultó ser anotar. No era darse cuenta y hacer la pega.</p>
+</div>
+<h2 class="section-head">No es un río, es Chile</h2>
+<div class="body-text">
+<p>El Mapocho fue el detonante. La bomba la dispararon después dos prompts en Claude Science, tal cual: “que otras cosas tiene el txt” y, un rato más tarde, “quiero ver evidencias de elementos fuera de la norma, seria terrible que las omisiones sean transversales”. Las evidencias eran casi 19 mil: en ríos, esteros y canales, una de cada nueve mediciones de cobre, manganeso, arsénico, hierro y aluminio pasaba el máximo para riego. Y las había en las 16 regiones. Ese txt era el registro completo, y desde ahí el Mapocho dejó de ser el tema. Es un río chico, y lo miramos porque pasa por Santiago. El registro habla de todas nuestras aguas, y algo viene mal hace rato, sí, era terrible.</p>
+<p>En Antofagasta percola el arsénico: 93 de cada 100 muestras de río pasan el máximo para riego. En Coquimbo se llama cobre, y también manganeso. En Santiago, manganeso. En O’Higgins, aluminio. Desde el Maule hasta Aysén los ríos hacen su pega, y diluyen en su mayoría todo lo presente, casi cumplen, y también hay que decirlo.</p>
+<figure class="fig dato"><a href="imgs/caja-abierta-2.png"><img src="imgs/caja-abierta-2.png" width="1900" height="1809" alt="Mapa de Chile en tres zonas con el porcentaje promedio de muestras sobre el máximo para riego. Zona de arsénico, de Arica a Antofagasta: arsénico 66%. Zona de cobre y manganeso, de Atacama a O&#x27;Higgins: manganeso 29% y cobre 17%. Zona diluida y de frecuencias menores, de Maule a Magallanes: ningún elemento pasa de 3%" loading="lazy"></a><figcaption>Porcentaje de muestras sobre el máximo para riego, promedio de las regiones de cada zona. Al norte, arsénico, 66%. Al centro, manganeso, 29%, y cobre, 17%. Al sur, 3% o menos. Toca la imagen para verla en grande.</figcaption></figure>
+
+<p>Si se deja fuera la zona diluida, el manganeso es el metal que más seguido se pasa: 29 de cada 100 muestras. El cobre se pasa menos veces, 18 de cada 100, pero por más: cuando supera el máximo, en promedio lo multiplica por 35, y la mitad de esas muestras lo multiplica por ocho o más.</p>
+<p>Parte de esto lo pone la cordillera y parte lo pone la mina. El registro no reparte culpas. Solo avisa.</p>
+<p>¿Y avisa contra qué norma? Depende de quién use el agua, y así se hizo este reportaje: los comités se compararon con la norma del agua potable, y los ríos, esteros y canales con la de riego. El agua que beben los animales quedó fuera. La norma les exige lo mismo que a una persona, pero no hay trazabilidad de dónde sale ni a dónde llega.<sup class="nota"><a href="#n5" id="r5">5</a></sup> Y al río mismo, lo use alguien o no, lo cuida la norma ambiental. La del Mapocho tiene doce parámetros. El cobre no es uno de ellos.<sup class="nota"><a href="#n6" id="r6">6</a></sup></p>
+<p>¿Y si solo midieran cuando alguien reclama? Entonces la cifra no valdría. Pero en los ríos la DGA mide en puntos fijos, y en la mayoría lo hace cuatro veces al año.<sup class="nota"><a href="#n7" id="r7">7</a></sup> Las fechas lo muestran: nueve de cada diez muestras vienen de puntos con diez o más años de datos, y entre una visita y otra pasan unos cien días. Si el agua se pasó, vuelven a los cien días. Si cumplió, también. No hay señal de que hayan salido a buscar el agua mala. Tampoco de que encontrarla apure a alguien. Lo que no se puede decir es que esto sea toda el agua de Chile, porque los puntos no se sortearon. Es el agua que el Estado decidió mirar.</p>
+<p>Lo último del método son los supuestos y lo que no se pudo ver. Este reportaje usa solo información pública: el registro y lo que se encontró en la web hasta el 28 de diciembre de 2026. Por la premura no se alcanzó a consultar a los comités, a la DGA, a Salud, a la Superintendencia del Medio Ambiente ni a la empresa. Se dieron por ciertas cuatro cosas: que el nombre del punto dice qué agua es, que el agua de los comités es de pozo, que un código que el registro trae sin nombre es manganeso, y que la norma de hoy sirve para mirar todos los años. Y que yo no haya encontrado una medida no prueba que no exista. En un comité pudieron filtrar el agua o cambiar el pozo sin que nadie lo publicara.</p>
+<p>El registro tampoco ve los accidentes. En enero de 1987, según la prensa de la época, un camión de La Disputada, la mina que hoy se llama Los Bronces, cayó al Mapocho con productos químicos.<sup class="nota"><a href="#n8" id="r8">8</a></sup> El registro tiene una visita tres días después, a la entrada de Santiago, y justo ese día falta el cobre. El 18 de agosto de 2016 un tren cayó al Toltén con soda cáustica, clorato y petróleo.<sup class="nota"><a href="#n9" id="r9">9</a></sup> La DGA había medido río abajo el día anterior, y la visita siguiente en ese punto es de diciembre. Lo que informó durante la emergencia no aparece.</p>
+<p>Y está el río Cruces. Los cisnes empezaron a morir en mayo de 2004, a menos de cuatro meses de que partiera la planta de Celco.<sup class="nota"><a href="#n10" id="r10">10</a></sup> Ese año el registro tiene tres visitas en un solo punto del río, y ninguno de los cinco elementos que contamos aquí pasó el máximo para riego. Los otros seis puntos se abrieron después: tres en noviembre de 2005 y tres en 2016. Uno de los desastres más conocidos del país no habría salido en nuestra cuenta. Lo que muestra el registro es lo menos que pasó, no todo lo que pasó.</p>
+<p>Uno quisiera decir que huele mal. Pero el arsénico no huele. Por eso había que leer.</p>
+</div>
+<h2 class="section-head">El agua que riega</h2>
+<div class="body-text">
+<p>Santiago es la región donde el manganeso más seguido pasó el máximo para riego: 727 de 1.694 muestras de río hasta 2020. Entre 2021 y 2024, el registro trae 220 muestras de cobre en sus ríos y esteros. De manganeso no trae ninguna. En el resto del país, los dos se miden casi siempre juntos.</p>
+<p>La ministra dijo que el manganeso y el cobre habían vuelto a sus rangos históricos, y con eso se reabrió el riego. ¿Contra qué historia se comparó el manganeso?</p>
+<p>Y falta lo más obvio. A la lechuga no le llega el río, le llega un canal. En todo Chile, el registro tiene cobre medido desde 2023 en solo seis canales. Entre ellos no encontré ninguno que riegue con agua del Mapocho.</p>
+</div>
+<h2 class="section-head">El agua que se toma</h2>
+<div class="body-text">
+<p>En el campo el agua potable depende de comités y cooperativas. Obras Públicas cuenta 2.441, que abastecen a 2,3 millones de personas.<sup class="nota"><a href="#n11" id="r11">11</a></sup> En el registro aparecen 820. De dos de cada tres no hay ni una fila.</p>
+<p>En esos 820, 96 pasaron dos o más veces el máximo de manganeso para agua potable, y 19 el de arsénico. No hay ni una sola medición de coliformes.</p>
+<p>Una salvedad. En un informe sobre comités de Coquimbo al Biobío, la DGA habla de agua de pozo y dice que les entrega los resultados.<sup class="nota"><a href="#n12" id="r12">12</a></sup> No aclara si esa agua ya venía tratada, y de avisarle a Salud no dice nada. Así que no puedo afirmar que la gente la esté tomando. Con el registro del Estado en la mano, tampoco puedo descartarlo. Eso es lo grave.</p>
+</div>
+<h2 class="section-head">Qué se hizo</h2>
+<div class="body-text">
+<p>Depende de dónde vivas. El máximo de arsénico en el agua potable es 0,01 miligramos por litro, y esto pasó en cuatro lugares que lo superaron:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>Último arsénico conocido (mg/L)</th>
+<th>Qué se hizo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hornopirén, Los Lagos</td>
+<td>0,02</td>
+<td>Salud prohibió beber de esa captación en enero de 2025<sup class="nota"><a href="#n13" id="r13">13</a></sup></td>
+</tr>
+<tr>
+<td>Idahue, San Vicente</td>
+<td>0,046, noviembre de 2025</td>
+<td>En 2017 Obras Públicas ya licitaba un pozo nuevo<sup class="nota"><a href="#n14" id="r14">14</a></sup></td>
+</tr>
+<tr>
+<td>Lluta, Arica</td>
+<td>0,034, julio de 2025</td>
+<td>En 2017 se ejecutaban plantas de osmosis inversa</td>
+</tr>
+<tr>
+<td>Puyehue, Panguipulli</td>
+<td>0,040, septiembre de 2022</td>
+<td>No encontré ninguna medida publicada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Puyehue tiene el doble de lo que bastó para cerrar la captación de Hornopirén. La DGA lo midió tres veces, en 2020, 2021 y 2022. Las tres pasó el máximo, por cuatro o cinco veces. Después, el registro se queda callado.</p>
+<p>El comité sigue funcionando. En noviembre de 2025 conversaba con el municipio sobre ampliar la red, y la nota municipal no menciona el arsénico.<sup class="nota"><a href="#n15" id="r15">15</a></sup> Puede que traten el agua. Puede que todos lo sepan. No alcancé a preguntarles, y lo publicado no lo dice.</p>
+<p>Con el Mapocho pasó algo parecido. El 2 de junio de 2025 la DGA tomó muestras en el San Francisco, el río que baja de la mina. Encontró cobre y manganeso sobre la norma, apuntó a la minería y anotó que el tranque Pérez Caldera está 18 kilómetros aguas arriba. Propuso mandar los antecedentes a la Superintendencia del Medio Ambiente.<sup class="nota"><a href="#n16" id="r16">16</a></sup> A Salud no la nombra. A los que riegan, tampoco. El manganeso de ese día no aparece en el registro público.</p>
+<p>Catorce meses después de ese informe vino el derrame.</p>
+<p>La ley obliga a la DGA a medir y a publicar.<sup class="nota"><a href="#n17" id="r17">17</a></sup> No encontré una regla que la obligue a avisarle a Salud cuando un metal se pasa. Cada uno cumple con su parte y el agua sigue igual.</p>
+<p>Y la norma de riego, escribió la propia DGA, es una guía: fiscalizarla no es obligatorio.<sup class="nota"><a href="#n18" id="r18">18</a></sup></p>
+</div>
+<h2 class="section-head">Este diciembre</h2>
+<div class="body-text">
+<p>Que nadie se confunda. Que el agua viniera mal desde antes no hace menos grave lo de este año. Lo hace peor.</p>
+<p>Cuando el cobre del Mapocho se pasaba, lo típico era que lo hiciera unas ocho veces. El 19 de diciembre se pasó novecientas. Fueron 180 miligramos por litro, diez veces el peor día anotado en ese río, que era de enero de 1986.<sup class="nota"><a href="#n19" id="r19">19</a></sup></p>
+<p>Al día siguiente el manganeso llegó a 95. En el registro hay 42 mil muestras de manganeso de todo Chile, y ninguna llega a esa cifra. Es lo más alto que se ha medido, y con unas cuatro muestras de metales al año en ese punto, y menos en los últimos, ni siquiera podemos decir que sea lo más alto que ha pasado.</p>
+<p>De la responsabilidad de Anglo American ya <a href="los-bronces-catastrofe-miopia.html">escribí en otra parte</a>, y tiene que responder. Lo que agrego ahora es esto: la costumbre no absuelve al derrame, y el derrame no absuelve a la costumbre. Uno tiene responsables con nombre. La otra nos tiene a todos, y en particular, con esta evidencia, al Estado de Chile, sus autoridades, funcionarios y también ciudadanos, que será el tema de mi próxima columna.</p>
+</div>
+<h2 class="section-head">Tres aguas, la misma costumbre</h2>
+<div class="body-text">
+<p>Antes de cerrar, el resumen. El agua se mide con una norma distinta según para qué sirve: beber, regar o mantener vivo el río. La que beben los animales sería la cuarta, pero quedó fuera, como dije más arriba, porque no se sabe de dónde sale ni a dónde llega. En las otras tres hay norma, y en las tres hay un vacío. Cada muestra trae varias mediciones: basta una sobre el máximo para contarla.</p>
+<figure class="fig dato"><a href="imgs/caja-abierta-3.png"><img src="imgs/caja-abierta-3.png" width="1900" height="1099" alt="Tres anillos con el porcentaje de muestras con al menos un elemento sobre la norma: para beber 23%, para regar 24%, y en ríos y lagos sin límite ambiental para cobre ni manganeso en el Mapocho" loading="lazy"></a><figcaption>Muestras con al menos un elemento sobre la norma: 23% para beber y 24% para regar. En ríos y lagos la torta va vacía, porque en el Mapocho el cobre y el manganeso no tienen límite ambiental. Toca la imagen para verla en grande.</figcaption></figure>
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Para beber</th>
+<th>Para regar</th>
+<th>En ríos y lagos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 comités pasaron dos o más veces el máximo de manganeso, y 19 el de arsénico.</td>
+<td>Son casi 19 mil mediciones sobre el máximo, en las 16 regiones.</td>
+<td>En 2022 había cinco normas ambientales para todo Chile.<sup class="nota"><a href="#n20" id="r20">20</a></sup></td>
+</tr>
+<tr>
+<td><strong>Falta</strong> saber de dos de cada tres comités, que no aparecen, y qué agua sale por la llave.</td>
+<td><strong>Faltan</strong> los canales: solo seis tienen cobre medido desde 2023.</td>
+<td><strong>Falta</strong> en la del Mapocho un límite para el cobre y el manganeso.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 class="section-head">Preguntas que quedan abiertas</h2>
+<div class="body-text">
+<p>Este reportaje se escribió con la emergencia encima, y por la premura no todo se pudo verificar. Prefiero decirlo antes que taparlo. Estas preguntas siguen sin respuesta, y son tan del lector como mías:</p>
+<ul>
+<li>¿Sabe la gente de Puyehue cuánto arsénico tenía su agua en 2020, 2021 y 2022? ¿La filtran hoy?</li>
+<li>Cuando un metal se pasa, ¿a quién le avisa la DGA?</li>
+<li>¿Llegó a la Superintendencia del Medio Ambiente el informe de septiembre de 2025 sobre el río San Francisco? ¿Qué hizo con él?</li>
+<li>¿Por qué el registro no trae manganeso en los ríos de la Metropolitana entre 2021 y 2024?</li>
+<li>¿Dónde quedan las mediciones que se toman en una emergencia?</li>
+<li>¿La norma de riego se puede exigir, o es solo una guía?</li>
+</ul>
+</div>
+<h2 class="section-head">La esperanza</h2>
+<div class="body-text">
+<p>La ministra propone cambiar la norma de riego. Es de 1978 y se modificó en 1987, así que revisarla no es un disparate. Pero cambiar la norma no limpia el agua. Si el agua no cumple, que cumpla el papel: esa sería la peor manera de cerrar la caja.</p>
+<p>Hay cosas más simples. Medir los canales que llegan a la verdura. Decir qué agua sale por la llave, y no solo por el pozo. Avisarle a la gente cuando su agua se pasa. Y volver a los 19 lugares donde el arsénico se repitió, partiendo por Puyehue.</p>
+<p>Dicen que al fondo de la caja quedó la esperanza. En la nuestra está debajo de los datos. Habrá que leerlos.</p>
+<p>Y preguntar si alcanzan. La DGA dice que en la mayoría de los ríos mide cuatro veces al año. En el registro, el promedio es poco más de tres. En el Mapocho, a la entrada de Santiago, midió el cobre nueve veces en cinco años, entre 2021 y 2025. Entre una visita y otra suelen pasar cien días, y en cien días cabe un derrame. ¿Será suficiente?</p>
+</div>
+
+<p class="firma">Jorge Andrés Oyarce Kruger. Médico Veterinario, MBA y Máster en Innovación. Escribe a título personal.</p>
+
+<div class="footnotes">
+<h3>Notas y fuentes</h3>
+<ol>
+<li id="n1">Agencia Chilena para la Inocuidad y Calidad Alimentaria, Achipia, <a target="_blank" rel="noopener" href="https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015_-seguimiento-de-los-riesgos-agronomicos-y-de-inocuidad-evento-Los-Bronces.pdf">minuta técnica 15</a>, 26 de diciembre de 2026. Muestra de las 05:40, con las compuertas cerradas. <a class="vuelve" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2">Entrevista con Mauricio Bustamante en <a target="_blank" rel="noopener" href="https://www.chilevision.cl/noticias/siete-dias/puede-que-no-haya-sido-la-mejor-ministra-chomali-reconoce-fallas-de-comunicacion-durante-emergencia-ambiental/">Siete Días, Chilevisión</a>, 27 de diciembre de 2026. La primera frase es transcripción propia del audio. La segunda coincide con la que <a target="_blank" rel="noopener" href="https://www.concierto.cl/2026/12/el-mea-culpa-de-la-ministra-may-chomali-tras-los-derrames-en-el-rio-mapocho">publicó Radio Concierto</a>. <a class="vuelve" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3">Dirección General de Aguas, <a target="_blank" rel="noopener" href="https://mapas2.mop.gob.cl/calidad_agua_historico.zip">registro histórico de calidad de aguas</a>, con datos hasta el 22 de diciembre de 2025. <a class="vuelve" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4">Estación Río Mapocho en Los Almendros. El máximo es de 0,2 miligramos por litro, según la <a target="_blank" rel="noopener" href="https://radiojgm.uchile.cl/wp-content/uploads/2021/12/NCh1333-1978_Mod-1987.pdf">norma chilena 1333</a>. <a class="vuelve" href="#r4" aria-label="Volver al texto">↩</a></li>
+<li id="n5">La <a target="_blank" rel="noopener" href="https://radiojgm.uchile.cl/wp-content/uploads/2021/12/NCh1333-1978_Mod-1987.pdf">norma chilena 1333</a> remite la bebida de animales a los requisitos del agua potable, cuyos topes están en el <a target="_blank" rel="noopener" href="https://www.bcn.cl/leychile/navegar?idNorma=197226">decreto 735</a>. <a class="vuelve" href="#r5" aria-label="Volver al texto">↩</a></li>
+<li id="n6">Decreto 53 de 2013, norma de la cuenca del Maipo. La lista de parámetros está en un <a target="_blank" rel="noopener" href="https://mma.gob.cl/wp-content/uploads/2026/08/Acta-N7-05-08-2026-CCR-RM.pdf">acta del Ministerio del Medio Ambiente</a> de agosto de 2026. De los metales, fija topes para plomo, níquel, zinc y cromo. <a class="vuelve" href="#r6" aria-label="Volver al texto">↩</a></li>
+<li id="n7">Dirección General de Aguas, <a target="_blank" rel="noopener" href="https://snia.mop.gob.cl/sad/CQA5868.pdf">Mapa Hidroquímico de Chile</a>, 2019, página 14. <a class="vuelve" href="#r7" aria-label="Volver al texto">↩</a></li>
+<li id="n8">El Mercurio, 12 de enero de 1987, <a target="_blank" rel="noopener" href="https://www.emol.com/noticias/Nacional/2026/12/23/1220726/bronces-mapocho-mina-derrames-crisis.html">citado por Emol</a>. La nota da el 2 de enero como fecha del accidente. <a class="vuelve" href="#r8" aria-label="Volver al texto">↩</a></li>
+<li id="n9">Empresa de los Ferrocarriles del Estado, <a target="_blank" rel="noopener" href="https://www.efe.cl/comunicado-caida-puente-tolten/">comunicado del 18 de agosto de 2016</a>. Cita a la DGA entre quienes no hallaron alteraciones en el cauce. <a class="vuelve" href="#r9" aria-label="Volver al texto">↩</a></li>
+<li id="n10">Gabriel Gómez, Biblioteca del Congreso Nacional, 2013: <a target="_blank" rel="noopener" href="https://biblioteca.cehum.org/bitstream/CEHUM2018/1294/1/Gomez.%20Desastre%20del%20r%c3%ado%20Cruces%20y%20responsabilidad%20de%20Celco.pdf">Desastre del río Cruces y responsabilidad de Celco</a>. <a class="vuelve" href="#r10" aria-label="Volver al texto">↩</a></li>
+<li id="n11">Dirección de Obras Hidráulicas, <a target="_blank" rel="noopener" href="https://www.camara.cl/verdoc.aspx?prmTIPO=OFICIO_FISCALIZACION_RESPUESTA&amp;prmID=159967">respuesta a la Cámara de Diputadas y Diputados</a>, julio de 2025. <a class="vuelve" href="#r11" aria-label="Volver al texto">↩</a></li>
+<li id="n12">Dirección General de Aguas, <a target="_blank" rel="noopener" href="https://bibliotecadigital.ciren.cl/server/api/core/bitstreams/34230fdf-1910-4cd5-992d-6a392e0e0ccc/content">Seguimiento de calidad de agua subterránea en pozos APR</a>, periodo 2019 a 2020, página 3. <a class="vuelve" href="#r12" aria-label="Volver al texto">↩</a></li>
+<li id="n13">Instituto de Salud Pública, <a target="_blank" rel="noopener" href="https://www.ispch.gob.cl/noticia/isp-vigila-el-agua-potable-rural-y-entrega-estudio-para-la-rm/">vigilancia del agua potable rural</a>, enero de 2025. <a class="vuelve" href="#r13" aria-label="Volver al texto">↩</a></li>
+<li id="n14">Dirección de Obras Hidráulicas, <a target="_blank" rel="noopener" href="http://www.aidis.cl/wp-content/uploads/2017/10/Nicol%C3%A1s-G%C3%A1lvez-DOH-1.pdf">remoción de arsénico en sistemas de agua potable rural</a>, octubre de 2017. Vale también para Lluta. <a class="vuelve" href="#r14" aria-label="Volver al texto">↩</a></li>
+<li id="n15">Municipalidad de Panguipulli, <a target="_blank" rel="noopener" href="https://municipalidadpanguipulli.cl/archivos/43834">nota del 4 de noviembre de 2025</a>. <a class="vuelve" href="#r15" aria-label="Volver al texto">↩</a></li>
+<li id="n16">Dirección General de Aguas, <a target="_blank" rel="noopener" href="https://interferencia.cl/sites/default/files/if_61.pdf">informe de fiscalización del 26 de septiembre de 2025</a>, expediente FD-1306-178. <a class="vuelve" href="#r16" aria-label="Volver al texto">↩</a></li>
+<li id="n17"><a target="_blank" rel="noopener" href="https://leyes-cl.com/codigo_de_aguas/129_bis_3.htm">Código de Aguas, artículo 129 bis 3</a>. <a class="vuelve" href="#r17" aria-label="Volver al texto">↩</a></li>
+<li id="n18">Dirección General de Aguas, <a target="_blank" rel="noopener" href="https://bibliotecadigital.ciren.cl/server/api/core/bitstreams/34230fdf-1910-4cd5-992d-6a392e0e0ccc/content">Seguimiento de calidad de agua subterránea en pozos APR</a>, periodo 2019 a 2020, página 6. <a class="vuelve" href="#r18" aria-label="Volver al texto">↩</a></li>
+<li id="n19">Los valores de diciembre son del laboratorio contratado por Anglo American, en los reportes a la Superintendencia del Medio Ambiente del <a target="_blank" rel="noopener" href="https://snifa.sma.gob.cl/General/Descargar/2071200009398">19</a> y del <a target="_blank" rel="noopener" href="https://snifa.sma.gob.cl/General/Descargar/2071200009400">20 de diciembre</a>. El 4 de diciembre, en el mismo lugar, la DGA midió 4,2 de cobre y ese laboratorio 35,3. <a class="vuelve" href="#r19" aria-label="Volver al texto">↩</a></li>
+<li id="n20">Ministerio del Medio Ambiente, <a target="_blank" rel="noopener" href="https://mma.gob.cl/wp-content/uploads/2023/02/Oficio-N__224796-Comision-Mixta-de-Presupuestos-Glosa-N__-20_Nov.2022.pdf">oficio al Congreso</a>, noviembre de 2022: ríos Serrano, Maipo y Biobío, y lagos Llanquihue y Villarrica. Después se dictaron las del Aconcagua y el Valdivia. <a class="vuelve" href="#r20" aria-label="Volver al texto">↩</a></li>
+</ol>
+</div>
+
+</div><!-- /article-wrapper -->
+
+<div class="colophon">
+  <hr class="colophon-rule">
+  <p class="colophon-brand">GH HCAI Lab — Valdivia, Región de Los Ríos, Chile</p>
+  <p>Serie de columnas de opinión y ensayos. Serie completa en <span class="mono">jookruger.github.io/columns</span>.</p>
+  <div class="meta-dl">
+    <div class="m-item"><span class="m-k">Autor</span><span class="m-v">Jorge Oyarce Kruger</span></div>
+    <div class="m-item"><span class="m-k">Fecha</span><span class="m-v">28 de diciembre de 2026</span></div>
+    <div class="m-item"><span class="m-k">Lugar</span><span class="m-v">Valdivia, Región de Los Ríos</span></div>
+    <div class="m-item"><span class="m-k">Tipo</span><span class="m-v">Reportaje de datos · GH HCAI Lab</span></div>
+  </div>
+</div>
+
+<nav class="more-columns" aria-label="Más columnas de la serie">
+  <div class="mc-head">
+    <span class="mc-label">Seguir leyendo</span>
+    <div class="mc-controls">
+      <button class="mc-btn" type="button" data-dir="-1" aria-label="Columnas anteriores">&#8249;</button>
+      <button class="mc-btn" type="button" data-dir="1" aria-label="Más columnas">&#8250;</button>
+    </div>
+  </div>
+  <div class="mc-track" id="mcTrack">
+    <a class="mc-card is-current" href="la-caja-siempre-estuvo-abierta.html" aria-current="page">
+      <span class="mc-tag">Agua · Datos públicos</span>
+      <span class="mc-title">La caja siempre estuvo abierta</span>
+      <span class="mc-deck">Lo que el Estado midió en el agua de Chile y nadie leyó.</span>
+    </a>
+    <a class="mc-card" href="los-bronces-catastrofe-miopia.html">
+      <span class="mc-tag">Minería · Agua</span>
+      <span class="mc-title">Los Bronces: la catástrofe que dimensionamos con miopía</span>
+      <span class="mc-deck">Cuatro fragmentos para identificar la culpa del Mapocho calipso.</span>
+    </a>
+    <a class="mc-card" href="reiniciar-es-volver-a-decidir.html">
+      <span class="mc-tag">Algoritmo · Democracia</span>
+      <span class="mc-title">Reiniciar es volver a decidir</span>
+      <span class="mc-deck">El corpus sedimentado y el algoritmo como polinomio en manos de quien mira.</span>
+    </a>
+    <a class="mc-card" href="magnifica-humanitas.html">
+      <span class="mc-tag">León XIV · IA · Dignidad</span>
+      <span class="mc-title">Magnifica Humanitas</span>
+      <span class="mc-deck">La primera encíclica de León XIV frente a la IA, el poder y la verdad.</span>
+    </a>
+    <a class="mc-card" href="evangelion-destete.html">
+      <span class="mc-tag">Anime · Jung</span>
+      <span class="mc-title">Evangelion: el destete de un otaku</span>
+      <span class="mc-deck">Tres intentos de individuación y un padre de posguerra.</span>
+    </a>
+    <a class="mc-card" href="revueltas-y-revoluciones.html">
+      <span class="mc-tag">Historia · Política</span>
+      <span class="mc-title">Revueltas y revoluciones</span>
+      <span class="mc-deck">El estallido de octubre leído por capítulos.</span>
+    </a>
+    <a class="mc-card" href="pisa-2025-coartada.html">
+      <span class="mc-tag">Educación · Datos</span>
+      <span class="mc-title">La coartada del profesor y el algoritmo</span>
+      <span class="mc-deck">Análisis PISA 2025 con regresión OLS y umbrales recalibrados.</span>
+    </a>
+    <a class="mc-card" href="ninos-en-moto.html">
+      <span class="mc-tag">Educación · Pedagogía</span>
+      <span class="mc-title">Niños en moto, profesores de a pie</span>
+      <span class="mc-deck">Freire, propiocognosis y el umbral de cambio civilizatorio.</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var track = document.getElementById('mcTrack');
+  if (!track) return;
+  document.querySelectorAll('.mc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: parseInt(b.getAttribute('data-dir'), 10) * 264, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
